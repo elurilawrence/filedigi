@@ -31,6 +31,7 @@ import numpy as np
 import pypdfium2 as pdfium
 from PIL import Image, ImageDraw, ImageOps
 
+from adaptive_layout import tile_grid, retry_reasons, duplicate_candidate
 from structure_ocr import reconcile_body_crops
 from structure_layout import (prepare_regions, intro_subheadings, nested_title_candidates,
                               associate_photos)
@@ -279,6 +280,60 @@ def recover_regions(image, regions, threshold, *, retain_suppressed=False):
                     continue
                 regions.append({**item, "bbox": box, "layout_pass": "tile"})
     return sorted(regions, key=lambda region: (region["bbox"][1], region["bbox"][0]))
+
+
+@_telemetry_instrument("mapping.adaptive_detection")
+def recover_adaptive_regions(image, regions, threshold, *, tile_size=1280,
+                             tile_overlap=0.20, max_tiles=36, retain_suppressed=False):
+    """Recover novel regions from original-pixel overlapping tiles.
+
+    Preserve full-resolution crops for later OCR and never replace the global
+    detection merely because the tile model has a higher confidence.
+    """
+    tiles, effective_size = tile_grid(
+        image.width, image.height, tile_size=tile_size,
+        overlap=tile_overlap, max_tiles=max_tiles)
+    added = 0
+    discarded_edge = 0
+    discarded_duplicate = 0
+    for x0, y0, x1, y1 in tiles:
+        tile = image.crop((x0, y0, x1, y1))
+        for item in detect(tile, max(threshold, 0.42), retain_suppressed=retain_suppressed):
+            if item["kind"] not in HEADINGS | {"text", "list_item", "caption"}:
+                continue
+            a, b, c, d = item["bbox"]
+            # Edge-clipped regions are not complete unless they touch a page edge.
+            edge_margin = max(8, round(min(tile.size) * 0.01))
+            if ((x0 > 0 and a <= edge_margin)
+                    or (y0 > 0 and b <= edge_margin)
+                    or (x1 < image.width and c >= tile.width - edge_margin)
+                    or (y1 < image.height and d >= tile.height - edge_margin)):
+                discarded_edge += 1
+                continue
+            box = [x0 + a, y0 + b, x0 + c, y0 + d]
+            matches = [other for other in regions if duplicate_candidate(box, item["kind"], other)]
+            if matches:
+                discarded_duplicate += 1
+                if retain_suppressed:
+                    match = max(matches, key=lambda other: other.get("layout_score") or 0)
+                    match.setdefault("detector_suppressed", []).append({
+                        "kind": item["kind"], "bbox": box,
+                        "layout_score": item["layout_score"],
+                        "layout_pass": "adaptive_tile",
+                        "reason": "adaptive_duplicate",
+                    })
+                continue
+            if retain_suppressed:
+                for raw in item.get("detector_suppressed", ()):
+                    raw["bbox"] = [v + offset for v, offset in
+                                   zip(raw["bbox"], (x0, y0, x0, y0))]
+                    raw["layout_pass"] = "adaptive_tile"
+            regions.append({**item, "bbox": box, "layout_pass": "adaptive_tile"})
+            added += 1
+    return (sorted(regions, key=lambda r: (r["bbox"][1], r["bbox"][0])),
+            {"tiles": len(tiles), "effective_tile_size": effective_size,
+             "added_regions": added, "discarded_edge": discarded_edge,
+             "discarded_duplicate": discarded_duplicate})
 
 
 def source_box(width, height, box):
@@ -1876,7 +1931,29 @@ def map_page(document, number, destination, params, issue=None, *, pdf_sha256=No
             coordinates = bitmap.get_posconv(page)
             with closing(page.get_textpage()) as textpage:
                 regions = detect(image, params["threshold"], retain_suppressed=andhra_prabha)
-                if number in params.get("retry_pages", ()) or sum(item["kind"] in HEADINGS for item in regions) < 2:
+                layout_diagnostics = None
+                tiling_mode = params.get("layout_tiling", "legacy")
+                forced = number in params.get("retry_pages", ())
+                if tiling_mode == "adaptive":
+                    reasons = retry_reasons(regions, *image.size, threshold=params["threshold"])
+                    if forced:
+                        reasons.insert(0, "manual_retry")
+                    if reasons:
+                        regions, metrics = recover_adaptive_regions(
+                            image, regions, params["threshold"],
+                            tile_size=params.get("tile_size", 1280),
+                            tile_overlap=params.get("tile_overlap", 0.20),
+                            max_tiles=params.get("max_tiles", 36),
+                            retain_suppressed=andhra_prabha)
+                        layout_diagnostics = {"mode": "adaptive", "reasons": reasons, **metrics}
+                    else:
+                        layout_diagnostics = {"mode": "adaptive", "reasons": [],
+                                              "tiles": 0, "added_regions": 0}
+                elif tiling_mode == "legacy" and (forced or sum(
+                        item["kind"] in HEADINGS for item in regions) < 2):
+                    regions = recover_regions(image, regions, params["threshold"], retain_suppressed=andhra_prabha)
+                elif tiling_mode == "off" and forced:
+                    # Explicit manual retry always wins over disabling automatic tiling.
                     regions = recover_regions(image, regions, params["threshold"], retain_suppressed=andhra_prabha)
                 for index, region in enumerate(regions, start=1):
                     region["id"] = f"p{number:03d}-r{index:03d}"
@@ -1953,6 +2030,7 @@ def map_page(document, number, destination, params, issue=None, *, pdf_sha256=No
         trace["manual_panel_article_ids"] = [article["id"] for article in reviewed_articles]
     regions.extend(r for story in reviewed for r in story)
     result = {"number": number, "size": list(image.size), "regions": regions, "articles": articles,
+            **({"adaptive_layout": layout_diagnostics} if layout_diagnostics is not None else {}),
             **({"region_provenance": provenance} if andhra_prabha else {}),
             **({"decision_trace": trace} if trace is not None else {}),
             **({"editorial_panel": panel} if panel else {}),
