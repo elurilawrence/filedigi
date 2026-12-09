@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "article-extractor/mapping.py",
+      "before_sha256": "394d60faea8fe14c69ccdf7adf44d90365cc22bea3c7beeac123eb813d037d01",
+      "after_sha256": "366fca8ee66d162c640278afae1e62ea632166295551bf75108df145b267bb3a"
+    },
+    {
+      "path": "article-extractor/structure_layout.py",
+      "before_sha256": null,
+      "after_sha256": "bb3b43c7b6e9b34b6fffcf08ff80827f08dfc8f985c76582c52f99e4f269d53b"
+    },
+    {
+      "path": "tests/test_structure_v2.py",
+      "before_sha256": null,
+      "after_sha256": "84e6575d227bdfec640b5410b1184ff846f838621a966790873a2dc4a5c40874"
+    }
+  ]
+}

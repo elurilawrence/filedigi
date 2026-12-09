@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newspaper-agent-super"
+version = "0.1.0"
+description = "Newspaper intelligence pipeline foundation and shared tooling"
+requires-python = ">=3.12"
+dependencies = [
+    "pypdf>=5,<7",
+    "playwright>=1.51,<2",
+    "Pillow>=10,<14",
+    "PyMuPDF>=1.24,<2",
+    "numpy>=1.26,<3",
+    "onnxruntime>=1.20,<2",
+    "pypdfium2>=4.30,<6",
+    "PyMySQL[rsa]>=1.1,<2",
+    "rapidfuzz>=3,<4",
+    "fontTools>=4,<5"
+]
+
+[project.optional-dependencies]
+mysql-connector = ["mysql-connector-python>=8,<10"]
+pilot = ["torch", "transformers"]
+dev = ["ruff>=0.9,<1", "build>=1,<2"]
+
+[tool.setuptools]
+py-modules = ["newspaper_observability"]
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["downloads", "mapped", "var", "models", ".venv", "logs"]
+
+[tool.ruff.lint]
+# Start with undefined names and syntax only; retain existing formatting.
+select = ["F821", "F822", "F823"]

@@ -1,0 +1,20 @@
+PROJECT SUPER MEASURE → FIX → GATE V1
+32 new deterministic tests passed (synthetic graph scoring, missing articles,
+numeric changes, order, ownership, exact union geometry, duplicate matching,
+issue separation, test split, annotation freeze, no training leakage, source
+hash changes, read-only reconciliation and incomplete Q&A).
+Real saved Visalaandhra 2026-12-05 Structure V3 PDF replay (isolated copy;
+source paths rebound and mapping hash updated, source PDF identical):
+- 2 of 3 mapped pages; 216/216 raw region texts preserved; 27/27 accepted
+  article IDs preserved; 165 graph edges; 96 review flags; 95 ownership
+  proposal records (only advisory).
+- 2 real page PNGs, 32 real crop images and blind test task JSON created.
+- Baseline layout prediction export created; graph provenance validated.
+- Scoring without frozen human references refused. No measured accuracy.
+- Original PDFs/mapping/extraction not edited.
+- Existing Collection Recovery V2 and Adaptive V2 code copied from prior
+  tested package; not revalidated live. Prior results must not be interpreted
+  as new tests of live websites.
+Limitations: no live server/network/model/Label Studio or MySQL integration
+run here. 60 pages/1,000 reviewed line labels/200 Q&A labels not available;
+fine-tuned models not trained. No production files changed, no database writes.

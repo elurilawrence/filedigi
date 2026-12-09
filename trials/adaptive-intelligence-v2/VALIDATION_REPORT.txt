@@ -1,0 +1,26 @@
+PROJECT SUPER — Adaptive Document Intelligence V2
+Observed server V1 live run (user report):
+  27 baseline / 28 fresh candidate articles, 15 exact retained records.
+  37 baseline / 41 candidate review items; 11 numeric disagreement lines.
+  302.714 seconds on 2 mapped pages. Independent Paddle launch failed
+  because resolve() converted venv/bin/python into system interpreter.
+  These figures are not measured article or OCR accuracy.
+
+V2 tests:
+  31 adaptive tests passed (17 previous + 14 new).
+  44 existing structure regression tests passed.
+  Actual symlinked venv fixture verified correct sys.prefix.
+  Package/import discovery, GPU distribution metadata fixture, batch
+  correspondence, exact article/photo equality and duplicate ambiguity,
+  bounded parallel reader/caching, numeric conflict, article guard, sample
+  diversity, raster reuse, collection eligibility tested.
+  Paddle inference worker results mocked in tests; no live Paddle model here.
+  Real saved Visakhapatnam mapping replay: 27/27 exact baseline articles
+  and 27/27 exact content/asset matches; 2 reused mapped pages, zero
+  fresh layout inference, 32 audit crops, source hashes unchanged.
+  No independent OCR reader in that replay: all audited lines require review.
+  Replay timing is NOT comparable to the previous full live fresh run.
+
+No production source, collection/auth, PDF, DB, search or venv modifications.
+No publisher-specific extraction rule added.
+Keep baseline active until independent cross-publisher quality validation.

@@ -1,0 +1,73 @@
+# Python environments and installed dependencies
+.venv/
+venv/
+.*-venv/
+*-venv/
+site-packages/
+deps/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Downloaded and generated newspaper content
+downloads/
+downloads-incomplete/
+mapped/
+validation/
+*.pdf
+*.partial
+
+# Models
+models/
+tessdata_best/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.traineddata
+
+# Runtime and generated evaluation data
+var/
+logs/
+cache/
+runs/
+telemetry/
+golden-*/
+graph-pilot/
+baseline-maps/
+shadow-results-*/
+pilot-results-*/
+verified-review-*/
+/trials/ocr/pilot/
+/trials/ocr/numeric-review/
+/trials/ocr/source-review-findings/
+
+# Private data and authentication
+.env
+.env.*
+!.env.example
+profiles/
+sessions/
+browser-profiles/
+browser_profiles/
+.browser-profiles/
+*credentials*.json
+*cookie*.json
+*storage_state*.json
+*.pem
+*.key
+*.p12
+
+# Database and binary files
+*.db
+*.sqlite
+*.sqlite3*
+*.so
+*.so.*
+
+# Archives and generated logs
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.log

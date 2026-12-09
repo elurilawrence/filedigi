@@ -1,0 +1,82 @@
+"""Sanitized reader diagnostics. No page text, credentials, tokens, raw URLs,
+screenshots, cookies or browser profile serialization. All evidence optional.
+"""
+import re
+from pathlib import Path
+from traceback import extract_tb
+
+SAFE_MODULES={"agent.py","publisher_browser.py","publisher_auth.py","page_capture.py","sakshi.py","eenadu.py","visalaandhra.py","acquisition.py"}
+ERROR_KINDS=(
+    ("strict_locator",r"strict mode violation"),
+    ("invalid_selector",r"unexpected token.*selector|invalid selector|not a valid selector|unknown engine"),
+    ("navigation_interrupted",r"navigation.*interrupt|execution context was destroyed|frame was detached"),
+    ("target_closed",r"target.*closed|browser.*closed"),
+    ("timeout",r"timeout|timed out"),
+    ("not_visible_or_intercepted",r"not visible|intercepts pointer events|not stable|outside of the viewport"),
+    ("download_failed",r"download.*failed|net::ERR_ABORTED"),
+)
+def error_evidence(exc):
+    """Classify from the message, never serialize the message itself."""
+    msg=str(exc)
+    match=re.search(r"\bnet::(ERR_[A-Z0-9_]{2,60})\b",msg)
+    kind=next((label for label,pat in ERROR_KINDS if re.search(pat,msg,re.I|re.S)),"unclassified_exception")
+    frames=[{"module":Path(f.filename).name,"function":f.name,"line":f.lineno}
+            for f in extract_tb(exc.__traceback__) if Path(f.filename).name in SAFE_MODULES][-8:]
+    return {"exception_type":type(exc).__name__,"category":kind,
+            "network_code":match.group(1) if match else None,"frames":frames}
+
+SURFACE_COUNTS=r"""() => {
+ const out={images:0,canvases:0,svg:0,portrait_surfaces:0,visible_page_sized:0,
+    iframe:0,visible_dialog:0,large_image_candidates:[],page_controls:0};
+ const shown=e=>{const s=getComputedStyle(e);return e.getClientRects().length&&s.visibility==='visible'&&Number(s.opacity)>0};
+ const limit=x=>Math.max(0,Math.min(50000,Math.round(x||0)));
+ for(const e of document.querySelectorAll('img,canvas,svg,iframe,[role=dialog]')){
+  if(!shown(e))continue;
+  const tag=e.tagName.toLowerCase(),r=e.getBoundingClientRect();
+  if(tag==='img')out.images++;
+  if(tag==='canvas')out.canvases++;
+  if(tag==='svg')out.svg++;
+  if(tag==='iframe')out.iframe++;
+  if(e.getAttribute('role')==='dialog')out.visible_dialog++;
+  if(!['img','canvas','svg'].includes(tag)||r.width<150||r.height<200)continue;
+  if(r.height>r.width&&r.height/r.width<3)out.portrait_surfaces++;
+  if(r.width>=300&&r.height>=400)out.visible_page_sized++;
+  if(out.large_image_candidates.length<15)out.large_image_candidates.push({
+       tag,width:limit(r.width),height:limit(r.height),
+       source_width:limit(e.naturalWidth||e.width),source_height:limit(e.naturalHeight||e.height)});
+ }
+ for(const e of document.querySelectorAll('button,a,[aria-label],[title],select,input')){
+  if(!shown(e))continue;
+  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-original-title'),e.getAttribute('data-bs-original-title')].filter(Boolean).join(' ');
+  if(/(?:page|edition|supplement|date|download)/i.test(label))out.page_controls++;
+ }
+ return out;
+}"""
+def reader_evidence(page,site,edition=None,day=None):
+    import publisher_browser as b
+    result={"schema":"collection-reader-evidence-v1","frames":[], "same_origin":False}
+    # No path/query content sent to the report. Only whether identity checks pass.
+    try:
+        result["same_origin"]=bool(b.safe_origin(page.url,site))
+        result["total_frames"]=len(page.frames)
+        if not result["same_origin"]:return result
+        gate=b.access_status(page)
+        result["access_gate"]=gate or "none_detected"
+        if gate:return result
+        for scope in b.reader_scopes(page):
+            try:result["frames"].append(scope.evaluate(SURFACE_COUNTS))
+            except Exception as exc:result["frames"].append({"error":error_evidence(exc)})
+        for name,f in (
+            ("page_position",lambda:b.page_position(page)),
+            ("page_number",lambda:b.page_number(page)),
+            ("date_present",lambda:b.issue_date_confirmed(page,day) if day else None),
+            ("edition_confirmed",lambda:b.edition_confirmed(page,edition) if edition else None),
+            ("full_download_control",lambda:b.control(page,b.FULL_DOWNLOAD) is not None),
+            ("page_download_control",lambda:b.control(page,b.PAGE_DOWNLOAD) is not None),
+            ("next_control",lambda:b.nav_control(page,b.NEXT_PAGE) is not None),
+            ("previous_control",lambda:b.nav_control(page,b.PREV_PAGE) is not None),
+        ):
+            try:result[name]=f()
+            except Exception as exc:result[name+"_error"]=error_evidence(exc)
+    except Exception as exc:result["diagnostic_error"]=error_evidence(exc)
+    return result

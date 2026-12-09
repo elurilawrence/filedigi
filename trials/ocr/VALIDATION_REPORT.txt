@@ -1,0 +1,17 @@
+LOCAL VALIDATION
+- 15 unit tests passed for error metrics, numeric exactness, sample selection,
+  PDF-crop bounds, integrity, failure isolation, and mocked Paddle result adapters.
+- Real PDF pilot: 14 crops rendered from supplied source; 12 provisional
+  visually transcribed references, 2 exclusions due to neighbouring ink.
+- Mapped baseline on these selected references: CER 0.75%, WER 3.77%,
+  83.33% exact lines, 83.33% exact numeric-reference lines (5/6).
+  This is a small diagnostic sample, not measured article accuracy and not
+  an independently human-verified representative benchmark.
+- Synthetic English sample: actual installed Tesseract rerun produced 10/10
+  line responses, reference labels intentionally left blank.
+- Paddle adapter unit tests used documented result formats; actual Paddle
+  inference and tessdata_best Telugu comparison have NOT run here. Required
+  packages/weights and Telugu Tesseract data are unavailable in this environment.
+  Run the supplied isolated setup and comparison on your own server to obtain
+  real challenger scores.
+- No production files changed; no database writes.

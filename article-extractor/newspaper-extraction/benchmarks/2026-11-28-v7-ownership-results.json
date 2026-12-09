@@ -1,0 +1,69 @@
+{
+  "stage": "mapping",
+  "editions": {
+    "baseline": {
+      "main": {
+        "checks": {
+          "no_standalone_p001-r130": false,
+          "no_standalone_p010-r060": false,
+          "no_standalone_p010-r105": false,
+          "no_standalone_p010-r107": false,
+          "no_editorial_content_p001-r130": false,
+          "no_editorial_content_p001-r131": false,
+          "no_editorial_content_p001-r133": false,
+          "no_editorial_content_p001-r145": false,
+          "mission360_body": true,
+          "gandikota_body": false,
+          "cricket_subsection": false,
+          "festival_reading_order": false
+        },
+        "passed": 1,
+        "total": 12
+      },
+      "district": {
+        "checks": {
+          "no_standalone_p021-r005": false,
+          "no_editorial_content_p021-r059": false,
+          "no_editorial_content_p021-r060": true,
+          "second_phase_election_body": true,
+          "cpi_both_columns": false,
+          "transport_body": true
+        },
+        "passed": 3,
+        "total": 6
+      }
+    },
+    "v7": {
+      "main": {
+        "checks": {
+          "no_standalone_p001-r130": true,
+          "no_standalone_p010-r060": true,
+          "no_standalone_p010-r105": true,
+          "no_standalone_p010-r107": true,
+          "no_editorial_content_p001-r130": true,
+          "no_editorial_content_p001-r131": true,
+          "no_editorial_content_p001-r133": true,
+          "no_editorial_content_p001-r145": true,
+          "mission360_body": true,
+          "gandikota_body": true,
+          "cricket_subsection": true,
+          "festival_reading_order": true
+        },
+        "passed": 12,
+        "total": 12
+      },
+      "district": {
+        "checks": {
+          "no_standalone_p021-r005": true,
+          "no_editorial_content_p021-r059": true,
+          "no_editorial_content_p021-r060": true,
+          "second_phase_election_body": true,
+          "cpi_both_columns": true,
+          "transport_body": true
+        },
+        "passed": 6,
+        "total": 6
+      }
+    }
+  }
+}

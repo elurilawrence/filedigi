@@ -1,0 +1,101 @@
+{
+  "issue_date": "2026-11-28",
+  "publisher": "andhra-prabha",
+  "stage": "heron_mapping",
+  "scope": "four independently transcribed article panels",
+  "threshold": 0.65,
+  "max_body_cer": 0.15,
+  "tesseract_telugu": "tessdata_best",
+  "editions": {
+    "main-ananthapuram": {
+      "pdf_sha256": "0e01175cd7058955da5897dd444a9db817155649b2476cd0c8f4e9f3472887d7",
+      "pages": 10,
+      "sample_pages": [
+        5,
+        10
+      ],
+      "candidate_articles": 268,
+      "reference_articles": 2,
+      "predicted_articles": 3,
+      "matched_articles": 1,
+      "complete_articles": 0,
+      "complete_story_precision": 0.0,
+      "complete_story_recall": 0.0,
+      "matched_body_cer": 1.0,
+      "articles": [
+        {
+          "id": "main-ananthapuram-1",
+          "page": 5,
+          "complete": false
+        },
+        {
+          "id": "main-ananthapuram-2",
+          "page": 10,
+          "complete": false,
+          "prediction_id": "a-p010-r104",
+          "title_similarity": 1.0,
+          "body_cer": 1.0,
+          "body_length_ratio": 0.0,
+          "ordered_anchors_pass": false,
+          "missing_critical_terms": [
+            "జనవరి 27",
+            "విజయేంద్ర ప్రసాద్"
+          ]
+        },
+        {
+          "page": 10,
+          "prediction_id": "a-p010-r105",
+          "complete": false,
+          "unmatched": true
+        },
+        {
+          "page": 10,
+          "prediction_id": "a-p010-r107",
+          "complete": false,
+          "unmatched": true
+        }
+      ]
+    },
+    "district-guntur": {
+      "pdf_sha256": "45d0ebbe49a6918dc1e5aae8ac51f8249884a46c4adc706a3e195ad68abf8854",
+      "pages": 21,
+      "sample_pages": [
+        21
+      ],
+      "candidate_articles": 200,
+      "reference_articles": 2,
+      "predicted_articles": 2,
+      "matched_articles": 2,
+      "complete_articles": 0,
+      "complete_story_precision": 0.0,
+      "complete_story_recall": 0.0,
+      "matched_body_cer": 0.12020792722547108,
+      "articles": [
+        {
+          "id": "district-guntur-1",
+          "page": 21,
+          "complete": false,
+          "prediction_id": "a-p021-r007",
+          "title_similarity": 1.0,
+          "body_cer": 0.11553784860557768,
+          "body_length_ratio": 1.0817031070195626,
+          "ordered_anchors_pass": true,
+          "missing_critical_terms": [
+            "60వ డివిజన్"
+          ]
+        },
+        {
+          "id": "district-guntur-2",
+          "page": 21,
+          "complete": false,
+          "prediction_id": "a-p021-r048",
+          "title_similarity": 1.0,
+          "body_cer": 0.12897196261682242,
+          "body_length_ratio": 1.0863930885529158,
+          "ordered_anchors_pass": true,
+          "missing_critical_terms": []
+        }
+      ]
+    }
+  }
+}

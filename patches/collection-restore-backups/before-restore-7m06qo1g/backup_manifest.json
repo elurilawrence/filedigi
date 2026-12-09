@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "path": "acquisition.py",
+      "sha256": "cd358853192d7115f2757207c7ac3f3c1435012432013a05349bf3827dd6a2c8",
+      "mode": 420
+    },
+    {
+      "path": "agent.py",
+      "sha256": "25f042de408fb56c104b4b3ea60423510de66a3414a90cff0ad7922dfa59e2c9",
+      "mode": 420
+    },
+    {
+      "path": "publisher_auth.py",
+      "sha256": "7c53cebee664561ac874da83dbda04100fd3c4e146d1d51e18821f3157e21389",
+      "mode": 420
+    },
+    {
+      "path": "publisher_browser.py",
+      "sha256": "dcd24e6e82d816b92593c6fc96a84620c15216173a67a76eaa5022b4ccab5f61",
+      "mode": 420
+    },
+    {
+      "path": "sakshi.py",
+      "sha256": "66c1cc0040a45c616f88bb6141e1602c46221f21b083dfa3873fb603c94647bd",
+      "mode": 436
+    },
+    {
+      "path": "page_capture.py",
+      "sha256": "86dfb556870fa33025eb0de247b48007d5a95d10788abd80dd49ba13cb93a5f8",
+      "mode": 436
+    },
+    {
+      "path": "publisher_registry.py",
+      "sha256": "a4d4439fed60a119ccf1aa8738d23b6354ca8ef870226216c5568c76bf9db395",
+      "mode": 420
+    },
+    {
+      "path": "collection_diagnostics.py",
+      "sha256": "be12e8eb8d30b67c16a6ee824192ad90f055d121ed9808a058652e1ae6c7b511",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_collection20.py",
+      "sha256": "5bcb926a9f177a5d8692cb7513601b673fc868e3840720446ea2b7bb64afcf76",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_collection_recovery_v2.py",
+      "sha256": "a97f5749c46c2b45ad19eda64eec93ab87d6c03b05988bb0129d62108fa7d23f",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_collection_recovery_v3.py",
+      "sha256": "94fb544c005cb8cd2131b3bfdd4ebb286cf0bb029bc4adf76dae8637fa14ac67",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_collection_recovery_v4.py",
+      "sha256": "062bdbbf4398d98ecd5c411cc8e94a64af2ef4daaa002020ff99579f6780c82b",
+      "mode": 420
+    }
+  ]
+}

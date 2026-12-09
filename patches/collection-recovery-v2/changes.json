@@ -1,0 +1,562 @@
+{
+  "schema": "collection-recovery-v2",
+  "files": [
+    {
+      "path": "agent.py",
+      "before_sha256": "87af718524d4aaf5c58539bbec2770fd002123b1cf73aa22183509107c75a027",
+      "after_sha256": "25f042de408fb56c104b4b3ea60423510de66a3414a90cff0ad7922dfa59e2c9",
+      "edits": [
+        [
+          449,
+          450,
+          [
+            "            row={\"publisher\":publisher,\"source\":browser_entry(publisher),\"status\":error.status,\"detail\":str(error)}\n",
+            "            if getattr(error,\"evidence\",None):row[\"failure_evidence\"]=error.evidence\n",
+            "            if getattr(error,\"reader_evidence\",None):row[\"reader_evidence\"]=error.reader_evidence\n",
+            "            return [row]\n",
+            "        from collection_diagnostics import error_evidence\n",
+            "        evidence=error_evidence(error)\n"
+          ]
+        ],
+        [
+          451,
+          452,
+          [
+            "                 \"status\": \"catalog_error\", \"detail\": f\"{type(error).__name__}: publisher catalogue could not be verified ({evidence['category']})\",\n",
+            "                 \"failure_evidence\":evidence}]\n"
+          ]
+        ],
+        [
+          623,
+          623,
+          [
+            "    parser.add_argument(\"--diagnostics\",action=\"store_true\",help=\"Include bounded sanitized reader failure evidence in the collection report\")\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "publisher_browser.py",
+      "before_sha256": "92431df7c8459d89cd8c771415d40253c26c440a1b53ccd89554b80d47e005fa",
+      "after_sha256": "aedc6bf8ad68621aefa68dffdaeab7f015e3a44cd33642aa0f61cd4c46f77638",
+      "edits": [
+        [
+          25,
+          25,
+          [
+            "import unicodedata\n",
+            "from collection_diagnostics import error_evidence, reader_evidence\n"
+          ]
+        ],
+        [
+          34,
+          35,
+          [
+            "                            eenadu_terminal_sign_in, prepare_eenadu_login, EENADU_LOGIN, LOGIN_ENTRY)\n"
+          ]
+        ],
+        [
+          149,
+          150,
+          [
+            "    def __init__(self,status,message,evidence=None):\n"
+          ]
+        ],
+        [
+          152,
+          152,
+          [
+            "        self.evidence=evidence\n"
+          ]
+        ],
+        [
+          289,
+          290,
+          [
+            "        candidates=scope.locator(\"[title],[aria-label],[data-original-title],[data-bs-original-title]\").filter(visible=True)\n"
+          ]
+        ],
+        [
+          292,
+          293,
+          [
+            "        labels=candidates.evaluate_all(\"(els)=>els.map(e=>[e.getAttribute('title'),e.getAttribute('aria-label'),e.getAttribute('data-original-title'),e.getAttribute('data-bs-original-title')])\")\n"
+          ]
+        ],
+        [
+          329,
+          329,
+          [
+            "def label_key(value):\n",
+            "    # Unicode marks are significant in Telugu. Fold only layout punctuation\n",
+            "    # and spaces; preserve letters, digits, and combining marks.\n",
+            "    return \"\".join(c for c in unicodedata.normalize(\"NFC\",value).casefold()\n",
+            "                   if unicodedata.category(c)[0] in \"LNM\")\n",
+            "\n",
+            "def catalogue_route_key(url):\n",
+            "    p=urlsplit(url)\n",
+            "    title=re.fullmatch(r\"/t/(\\d+)(?:/latest)?/?\",p.path,re.I)\n",
+            "    if title:\n",
+            "        # /t/id and /t/id/latest point to the same observed title. Keep\n",
+            "        # any unknown query parameters: they may select a real edition.\n",
+            "        params=tuple(sorted((k,tuple(v)) for k,v in parse_qs(p.query).items()\n",
+            "                            if k.casefold()!=\"s\" and not k.casefold().startswith(\"utm_\")))\n",
+            "        return (p.hostname,\"title\",title.group(1),params)\n",
+            "    return (p.hostname,p.path.rstrip(\"/\"),tuple(sorted((k,tuple(v)) for k,v in parse_qs(p.query).items())))\n",
+            "\n",
+            "def catalogue_link_priority(row):\n",
+            "    path=urlsplit(row[\"source\"]).path.rstrip(\"/\")\n",
+            "    return (bool(re.search(r\"/latest$\",path,re.I)),bool(row.get(\"edition_id\")),bool(re.search(r\"\\bmain\\b\",row[\"name\"],re.I)),bool(row.get(\"section\")))\n",
+            "\n",
+            "\n"
+          ]
+        ],
+        [
+          330,
+          330,
+          [
+            "    # Explicit edition label outranks broad page headings.\n"
+          ]
+        ],
+        [
+          331,
+          334,
+          [
+            "    district=r\"district|supplement|\\b(?:tabs?|tabloids?)\\b\"\n",
+            "    if re.search(district,label,re.I) or \"/supplement/\" in url:return \"district\"\n",
+            "    if re.search(r\"\\bmain\\b\",label,re.I):return \"main\"\n",
+            "    if re.search(district,low):return \"district\"\n"
+          ]
+        ],
+        [
+          348,
+          348,
+          [
+            "        if re.fullmatch(r\"(?:all editions|all cities|all newspapers|all supplements|close(?: ad| advertisement)?|dismiss(?: ad| advertisement)?|read now\\s*[»›]?)\",label,re.I):continue\n",
+            "        if re.search(r\"\\bread now\\s*[»›]?$\",label,re.I) and not row.get(\"cardRead\"):continue\n"
+          ]
+        ],
+        [
+          375,
+          375,
+          [
+            "        if not direct and not eid and not native and \"localGroup\" in row:\n",
+            "            if not (GROUP.search(row.get(\"localGroup\",\"\")) or\n",
+            "                    (row.get(\"optionControl\") and row.get(\"menuLabel\"))):continue\n"
+          ]
+        ],
+        [
+          390,
+          391,
+          [
+            "            if old is None or catalogue_link_priority(v)>catalogue_link_priority(old):\n"
+          ]
+        ],
+        [
+          393,
+          394,
+          [
+            "            k=(label_key(label),kind,eid,row.get(\"selectValue\",\"\"),row.get(\"selectorId\",\"\"),row.get(\"selectorName\",\"\"))\n"
+          ]
+        ],
+        [
+          399,
+          401,
+          [
+            "    # First merge the exact same URL. Then collapse only route aliases\n",
+            "    # with an equivalent observed display label; never guess city aliases.\n",
+            "    aliases={}\n",
+            "    for v in out.values():\n",
+            "        key=(catalogue_route_key(v[\"source\"]),label_key(v[\"name\"]))\n",
+            "        if key not in aliases or catalogue_link_priority(v)>catalogue_link_priority(aliases[key]):\n",
+            "            aliases[key]=v\n",
+            "    direct_names={(label_key(x[\"name\"]),x[\"kind\"]) for x in aliases.values()}\n",
+            "    return list(aliases.values())+[v for k,v in clicks.items() if k[:2] not in direct_names]\n"
+          ]
+        ],
+        [
+          418,
+          418,
+          [
+            "        evidence=error_evidence(exc)\n"
+          ]
+        ],
+        [
+          419,
+          420,
+          [
+            "            \"Could not open the publisher reader (\"+type(exc).__name__+\": \"+evidence[\"category\"]+\").\",\n",
+            "            evidence=evidence) from None\n"
+          ]
+        ],
+        [
+          440,
+          441,
+          [
+            "                            (r.get(\"optionControl\") or (row_key(r) not in previously_visible and\n",
+            "                         r.get(\"actionable\") and (r.get(\"editionAttr\") or r.get(\"selectValue\") or GROUP.search(r.get(\"localGroup\",\"\")))))):\n"
+          ]
+        ],
+        [
+          479,
+          479,
+          [
+            "        if control(page,LOGIN_ENTRY) is not None:\n",
+            "            raise PublisherAccessError(\"login_required\")\n"
+          ]
+        ],
+        [
+          498,
+          498,
+          [
+            "        except PublisherCatalogError as error:\n",
+            "            if getattr(args,\"diagnostics\",False):\n",
+            "                error.reader_evidence=reader_evidence(page,site)\n",
+            "            raise\n"
+          ]
+        ],
+        [
+          745,
+          746,
+          [
+            "                  const m=/(?:\\bof\\b|\\/)\\s*(\\d{1,3})\\b/i.exec(t);\n"
+          ]
+        ],
+        [
+          749,
+          749,
+          [
+            "                }\n",
+            "              }\n",
+            "              for(const e of document.querySelectorAll('[aria-label],[title],[data-original-title],[data-bs-original-title]')){\n",
+            "                if(!e.getClientRects().length || getComputedStyle(e).visibility!=='visible')continue;\n",
+            "                for(const attr of ['aria-label','title','data-original-title','data-bs-original-title']){\n",
+            "                  const t=(e.getAttribute(attr)||'').trim();\n",
+            "                  const m=/^page\\s+(\\d{1,3})\\s*(?:of|\\/)\\s*(\\d{1,3})$/i.exec(t);\n",
+            "                  if(m)out.push([Number(m[1]),Number(m[2])]);\n"
+          ]
+        ],
+        [
+          1083,
+          1083,
+          [
+            "def normal_page_view(page,site):\n",
+            "    require_access(page)\n",
+            "    patterns=(re.compile(r\"^(?:single page(?: view)?|one page(?: view)?)$\",re.I),\n",
+            "              re.compile(r\"^(?:fit page|fit to page|fit full page|fit whole page|fit page to screen)$\",re.I))\n",
+            "    changed=False\n",
+            "    for pattern in patterns:\n",
+            "        e=control(page,pattern)\n",
+            "        if e is not None:\n",
+            "            try:\n",
+            "                # Only use actual normal reader actions, never remove overlays.\n",
+            "                is_action=e.evaluate(\"\"\"n=>n.matches('button,a,[role=button]')&&\n",
+            "                  (!n.matches('a[href]')||/^https:/i.test(n.href))\"\"\")\n",
+            "                if is_action and e.is_enabled():\n",
+            "                    e.click(timeout=2500);page.wait_for_timeout(700);changed=True\n",
+            "            except Exception:pass\n",
+            "            if not safe_origin(page.url,site):raise PublisherAccessError(\"access_restricted\")\n",
+            "            require_access(page)\n",
+            "    require_access(page)\n",
+            "    return changed\n",
+            "\n",
+            "\n"
+          ]
+        ],
+        [
+          1086,
+          1087,
+          [
+            "    for attempt in range(12):\n"
+          ]
+        ],
+        [
+          1088,
+          1088,
+          [
+            "        if attempt==2:normal_page_view(page,site)\n"
+          ]
+        ],
+        [
+          1230,
+          1231,
+          [
+            "        detail=str(exc) if isinstance(exc,QualityError) else f\"Reader capture stopped ({type(exc).__name__}: {error_evidence(exc)['category']})\"\n"
+          ]
+        ],
+        [
+          1232,
+          1233,
+          [
+            "             \"captured_pages\":len(methods),\"expected_pages\":total,\"failure_evidence\":error_evidence(exc)}\n"
+          ]
+        ],
+        [
+          1287,
+          1288,
+          [
+            "    results=[]; diagnostic_samples=set()\n"
+          ]
+        ],
+        [
+          1308,
+          1310,
+          [
+            "                evidence=error_evidence(ex)\n",
+            "                results.append(issue_row(e)|{\"status\":\"error\",\"detail\":f\"Browser adapter: {type(ex).__name__} ({evidence['category']})\",\"failure_evidence\":evidence})\n",
+            "            finally:\n",
+            "                if len(results)==index+1 and getattr(args,\"diagnostics\",False):\n",
+            "                    row=results[-1]\n",
+            "                    key=(row[\"status\"],row.get(\"detail\",\"\"))\n",
+            "                    if row[\"status\"] not in {\"downloaded\",\"captured\",\"already_saved\"} and key not in diagnostic_samples and len(diagnostic_samples)<3:\n",
+            "                        row[\"reader_evidence\"]=reader_evidence(page,site,e,day)\n",
+            "                        diagnostic_samples.add(key)\n",
+            "                page.close()\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "sakshi.py",
+      "before_sha256": "90baac7d2807e2665788695c02ab50c48703fbe043c94c1d4eba5b9f99635f3b",
+      "after_sha256": "058d8d706aebc893151e319099f69f141edea2be4aa88385490cd320e1471d54",
+      "edits": [
+        [
+          63,
+          66,
+          [
+            "        let source;\n",
+            "        try { source = new URL(image.currentSrc || image.src, location.href); }\n",
+            "        catch (_) { return false; }\n",
+            "        return source.protocol === 'https:' && source.pathname.includes(datePath) && pageFolder.test(source.pathname)\n",
+            "            && source.href !== previousSource && !!image.currentSrc;\n"
+          ]
+        ],
+        [
+          336,
+          337,
+          [
+            "    from collection_diagnostics import error_evidence, reader_evidence\n",
+            "    rows=[]; diagnostic_samples=set()\n"
+          ]
+        ],
+        [
+          355,
+          356,
+          [
+            "                evidence=error_evidence(error)\n",
+            "                rows.append(row|{\"status\":gate or \"error\",\"detail\":\"Publisher verification required\" if gate else f\"Sakshi capture: {type(error).__name__} ({evidence['category']})\",\"failure_evidence\":evidence})\n",
+            "            if getattr(args,\"diagnostics\",False):\n",
+            "                result=rows[-1];key=(result[\"status\"],result.get(\"detail\",\"\"))\n",
+            "                if result[\"status\"] not in {\"downloaded\",\"captured\",\"already_saved\"} and key not in diagnostic_samples and len(diagnostic_samples)<3:\n",
+            "                    result[\"reader_evidence\"]=reader_evidence(page,SITE,edition,day)\n",
+            "                    diagnostic_samples.add(key)\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "collection_diagnostics.py",
+      "before_sha256": null,
+      "after_sha256": "0cc0e11e3be4e9614f70f5b5e54571d3f6401026b03eb8711d289fbe38ab4874",
+      "edits": [
+        [
+          0,
+          0,
+          [
+            "\"\"\"Sanitized reader diagnostics. No page text, credentials, tokens, raw URLs,\n",
+            "screenshots, cookies or browser profile serialization. All evidence optional.\n",
+            "\"\"\"\n",
+            "import re\n",
+            "from pathlib import Path\n",
+            "from traceback import extract_tb\n",
+            "\n",
+            "SAFE_MODULES={\"agent.py\",\"publisher_browser.py\",\"publisher_auth.py\",\"page_capture.py\",\"sakshi.py\",\"eenadu.py\",\"visalaandhra.py\",\"acquisition.py\"}\n",
+            "ERROR_KINDS=(\n",
+            "    (\"strict_locator\",r\"strict mode violation\"),\n",
+            "    (\"invalid_selector\",r\"unexpected token.*selector|invalid selector|not a valid selector|unknown engine\"),\n",
+            "    (\"navigation_interrupted\",r\"navigation.*interrupt|execution context was destroyed|frame was detached\"),\n",
+            "    (\"target_closed\",r\"target.*closed|browser.*closed\"),\n",
+            "    (\"timeout\",r\"timeout|timed out\"),\n",
+            "    (\"not_visible_or_intercepted\",r\"not visible|intercepts pointer events|not stable|outside of the viewport\"),\n",
+            "    (\"download_failed\",r\"download.*failed|net::ERR_ABORTED\"),\n",
+            ")\n",
+            "def error_evidence(exc):\n",
+            "    \"\"\"Classify from the message, never serialize the message itself.\"\"\"\n",
+            "    msg=str(exc)\n",
+            "    match=re.search(r\"\\bnet::(ERR_[A-Z0-9_]{2,60})\\b\",msg)\n",
+            "    kind=next((label for label,pat in ERROR_KINDS if re.search(pat,msg,re.I|re.S)),\"unclassified_exception\")\n",
+            "    frames=[{\"module\":Path(f.filename).name,\"function\":f.name,\"line\":f.lineno}\n",
+            "            for f in extract_tb(exc.__traceback__) if Path(f.filename).name in SAFE_MODULES][-8:]\n",
+            "    return {\"exception_type\":type(exc).__name__,\"category\":kind,\n",
+            "            \"network_code\":match.group(1) if match else None,\"frames\":frames}\n",
+            "\n",
+            "SURFACE_COUNTS=r\"\"\"() => {\n",
+            " const out={images:0,canvases:0,svg:0,portrait_surfaces:0,visible_page_sized:0,\n",
+            "    iframe:0,visible_dialog:0,large_image_candidates:[],page_controls:0};\n",
+            " const shown=e=>{const s=getComputedStyle(e);return e.getClientRects().length&&s.visibility==='visible'&&Number(s.opacity)>0};\n",
+            " const limit=x=>Math.max(0,Math.min(50000,Math.round(x||0)));\n",
+            " for(const e of document.querySelectorAll('img,canvas,svg,iframe,[role=dialog]')){\n",
+            "  if(!shown(e))continue;\n",
+            "  const tag=e.tagName.toLowerCase(),r=e.getBoundingClientRect();\n",
+            "  if(tag==='img')out.images++;\n",
+            "  if(tag==='canvas')out.canvases++;\n",
+            "  if(tag==='svg')out.svg++;\n",
+            "  if(tag==='iframe')out.iframe++;\n",
+            "  if(e.getAttribute('role')==='dialog')out.visible_dialog++;\n",
+            "  if(!['img','canvas','svg'].includes(tag)||r.width<150||r.height<200)continue;\n",
+            "  if(r.height>r.width&&r.height/r.width<3)out.portrait_surfaces++;\n",
+            "  if(r.width>=300&&r.height>=400)out.visible_page_sized++;\n",
+            "  if(out.large_image_candidates.length<15)out.large_image_candidates.push({\n",
+            "       tag,width:limit(r.width),height:limit(r.height),\n",
+            "       source_width:limit(e.naturalWidth||e.width),source_height:limit(e.naturalHeight||e.height)});\n",
+            " }\n",
+            " for(const e of document.querySelectorAll('button,a,[aria-label],[title],select,input')){\n",
+            "  if(!shown(e))continue;\n",
+            "  const label=[e.getAttribute('aria-label'),e.getAttribute('title'),e.getAttribute('data-original-title'),e.getAttribute('data-bs-original-title')].filter(Boolean).join(' ');\n",
+            "  if(/(?:page|edition|supplement|date|download)/i.test(label))out.page_controls++;\n",
+            " }\n",
+            " return out;\n",
+            "}\"\"\"\n",
+            "def reader_evidence(page,site,edition=None,day=None):\n",
+            "    import publisher_browser as b\n",
+            "    result={\"schema\":\"collection-reader-evidence-v1\",\"frames\":[], \"same_origin\":False}\n",
+            "    # No path/query content sent to the report. Only whether identity checks pass.\n",
+            "    try:\n",
+            "        result[\"same_origin\"]=bool(b.safe_origin(page.url,site))\n",
+            "        result[\"total_frames\"]=len(page.frames)\n",
+            "        if not result[\"same_origin\"]:return result\n",
+            "        gate=b.access_status(page)\n",
+            "        result[\"access_gate\"]=gate or \"none_detected\"\n",
+            "        if gate:return result\n",
+            "        for scope in b.reader_scopes(page):\n",
+            "            try:result[\"frames\"].append(scope.evaluate(SURFACE_COUNTS))\n",
+            "            except Exception as exc:result[\"frames\"].append({\"error\":error_evidence(exc)})\n",
+            "        for name,f in (\n",
+            "            (\"page_position\",lambda:b.page_position(page)),\n",
+            "            (\"page_number\",lambda:b.page_number(page)),\n",
+            "            (\"date_present\",lambda:b.issue_date_confirmed(page,day) if day else None),\n",
+            "            (\"edition_confirmed\",lambda:b.edition_confirmed(page,edition) if edition else None),\n",
+            "            (\"full_download_control\",lambda:b.control(page,b.FULL_DOWNLOAD) is not None),\n",
+            "            (\"page_download_control\",lambda:b.control(page,b.PAGE_DOWNLOAD) is not None),\n",
+            "            (\"next_control\",lambda:b.nav_control(page,b.NEXT_PAGE) is not None),\n",
+            "            (\"previous_control\",lambda:b.nav_control(page,b.PREV_PAGE) is not None),\n",
+            "        ):\n",
+            "            try:result[name]=f()\n",
+            "            except Exception as exc:result[name+\"_error\"]=error_evidence(exc)\n",
+            "    except Exception as exc:result[\"diagnostic_error\"]=error_evidence(exc)\n",
+            "    return result\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "tests/test_collection_recovery_v2.py",
+      "before_sha256": null,
+      "after_sha256": "a97f5749c46c2b45ad19eda64eec93ab87d6c03b05988bb0129d62108fa7d23f",
+      "edits": [
+        [
+          0,
+          0,
+          [
+            "import json,re,sys,unittest\n",
+            "from pathlib import Path\n",
+            "from unittest.mock import patch,MagicMock\n",
+            "ROOT=Path(__file__).resolve().parents[1]\n",
+            "sys.path.insert(0,str(ROOT))\n",
+            "import publisher_browser as b\n",
+            "from collection_diagnostics import error_evidence,reader_evidence\n",
+            "from playwright.sync_api import sync_playwright\n",
+            "\n",
+            "def link(label,path,**kw):\n",
+            "    return {\"text\":label,\"href\":\"https://paper.test\"+path,\"group\":\"District editions\",\"localGroup\":\"Edition list\",\n",
+            "            \"visible\":True,\"actionable\":True,**kw}\n",
+            "class CatalogueRecovery(unittest.TestCase):\n",
+            "    def test_title_alias_same_key_case_punctuation_preserve_distinct_ids(self):\n",
+            "        rows=[link(\"City -Main\",\"/t/123/latest?s=City+-Main\"),\n",
+            "              link(\"CITY MAIN\",\"/t/123\"),link(\"City MAIN\",\"/t/124/latest\")]\n",
+            "        found=b.select_catalog_rows(rows,\"disha\",\"https://paper.test\",\"te\")\n",
+            "        self.assertEqual(len(found),2)\n",
+            "        self.assertEqual({x[\"kind\"] for x in found},{\"main\"})\n",
+            "        self.assertTrue(any(\"/t/123/latest\" in x[\"source\"] for x in found))\n",
+            "    def test_unknown_query_and_distinct_labels_do_not_merge(self):\n",
+            "        rows=[link(\"City Main\",\"/t/123/latest?edition=1\"),link(\"City Main\",\"/t/123/latest?edition=2\"),\n",
+            "              link(\"Different Main\",\"/t/123/latest?edition=3\")]\n",
+            "        self.assertEqual(len(b.select_catalog_rows(rows,\"disha\",\"https://paper.test\",\"te\")),3)\n",
+            "    def test_click_alias_suppressed_by_exact_public_link(self):\n",
+            "        rows=[link(\"City -Main\",\"/t/123/latest\"),\n",
+            "              {\"text\":\"CITY MAIN\",\"href\":\"\",\"group\":\"Main editions\",\"localGroup\":\"Main editions\",\"actionable\":True,\"visible\":True}]\n",
+            "        self.assertEqual(len(b.select_catalog_rows(rows,\"disha\",\"https://paper.test\",\"te\")),1)\n",
+            "    def test_unscoped_ad_and_generic_control_are_excluded(self):\n",
+            "        rows=[{\"text\":\"All Editions\",\"href\":\"\", \"group\":\"Main Editions\",\"localGroup\":\"Main Editions\",\"visible\":True,\"actionable\":True},\n",
+            "              {\"text\":\"షాపింగ్ యాంకర్‌ను మూసివేయండి\",\"href\":\"\", \"group\":\"Main Editions\",\"localGroup\":\"\",\"visible\":True,\"actionable\":True},\n",
+            "              link(\"Good Main\",\"/t/123/latest\")]\n",
+            "        result=b.select_catalog_rows(rows,\"disha\",\"https://paper.test\",\"te\")\n",
+            "        self.assertEqual([r[\"name\"] for r in result],[\"Good Main\"])\n",
+            "    def test_unicode_vowel_marks_never_collapsed(self):\n",
+            "        self.assertNotEqual(b.label_key(\"పాల\"),b.label_key(\"పల\"))\n",
+            "    def test_error_evidence_contains_no_raw_credentials_or_urls(self):\n",
+            "        secret=\"secret-password-ABC\"\n",
+            "        try:raise RuntimeError(\"strict mode violation at https://paper.test/?token=\"+secret)\n",
+            "        except RuntimeError as e:d=error_evidence(e)\n",
+            "        self.assertEqual(d[\"category\"],\"strict_locator\")\n",
+            "        self.assertNotIn(secret,json.dumps(d));self.assertNotIn(\"https\",json.dumps(d))\n",
+            "    def test_network_error_classification(self):\n",
+            "        v=error_evidence(RuntimeError(\"Page.goto: net::ERR_NAME_NOT_RESOLVED at https://bad.test\"))\n",
+            "        self.assertEqual(v[\"network_code\"],\"ERR_NAME_NOT_RESOLVED\")\n",
+            "    def test_optional_diagnostic_does_not_read_external_or_blocked_page(self):\n",
+            "        page=MagicMock();page.url=\"https://other.test\";page.frames=[]\n",
+            "        e=reader_evidence(page,\"https://paper.test\")\n",
+            "        self.assertFalse(e[\"same_origin\"]);page.evaluate.assert_not_called()\n",
+            "        page.url=\"https://paper.test\"\n",
+            "        with patch.object(b,\"access_status\",return_value=\"subscription_required\"):\n",
+            "            e=reader_evidence(page,\"https://paper.test\")\n",
+            "        self.assertEqual(e[\"access_gate\"],\"subscription_required\")\n",
+            "        page.evaluate.assert_not_called()\n",
+            "\n",
+            "class BrowserFixtures(unittest.TestCase):\n",
+            "    @classmethod\n",
+            "    def setUpClass(cls):\n",
+            "        import os,shutil\n",
+            "        cls.pw=sync_playwright().start()\n",
+            "        try:\n",
+            "            exe=os.getenv(\"NEWSPAPER_BROWSER_EXECUTABLE\")\n",
+            "            if not exe and not Path(cls.pw.chromium.executable_path).is_file():\n",
+            "                exe=shutil.which(\"chromium\") or shutil.which(\"google-chrome\")\n",
+            "            cls.browser=cls.pw.chromium.launch(executable_path=exe,headless=True)\n",
+            "        except Exception as e:\n",
+            "            cls.pw.stop()\n",
+            "            raise unittest.SkipTest(\"Browser executable unavailable: \"+type(e).__name__)\n",
+            "    @classmethod\n",
+            "    def tearDownClass(cls):cls.browser.close();cls.pw.stop()\n",
+            "    def setUp(self):\n",
+            "        self.page=self.browser.new_page()\n",
+            "        self.page.route(\"**/*\",lambda r:r.fulfill(status=200,content_type=\"text/html\",body=self.html))\n",
+            "    def tearDown(self):self.page.close()\n",
+            "    def load(self,html):\n",
+            "        self.html=html;self.page.goto(\"https://paper.test/reader\")\n",
+            "    def test_slash_count_with_page_input(self):\n",
+            "        self.load('<div>Page <input id=\"pageNum\" value=\"1\"> / 12</div>')\n",
+            "        self.assertEqual(b.page_position(self.page),(1,12))\n",
+            "    def test_bootstrap_title_control_and_exact_aria_count(self):\n",
+            "        self.load('<button data-bs-original-title=\"Next Page\">›</button><div aria-label=\"Page 1 of 12\"></div>')\n",
+            "        self.assertEqual(b.page_position(self.page),(1,12))\n",
+            "        self.assertIsNotNone(b.nav_control(self.page,b.NEXT_PAGE))\n",
+            "    def test_conflicting_independent_counts_remain_unverified(self):\n",
+            "        self.load('<div>Page 1 of 8</div><button aria-label=\"Page 1 of 12\">Reader</button>')\n",
+            "        self.assertIsNone(b.page_position(self.page))\n",
+            "    def test_login_if_catalog_absent_and_signin_available(self):\n",
+            "        self.load('<button>LOGIN</button>')\n",
+            "        with self.assertRaises(b.PublisherAccessError) as e:b.catalog(self.page,\"hans-india\",\"https://paper.test\",\"en\")\n",
+            "        self.assertEqual(e.exception.status,\"login_required\")\n",
+            "    def test_normal_view_uses_visible_publisher_controls(self):\n",
+            "        self.load('<button onclick=\"this.textContent=\\'Fitted\\'\">Fit Page</button>')\n",
+            "        self.assertTrue(b.normal_page_view(self.page,\"https://paper.test\"))\n",
+            "        self.assertEqual(self.page.locator(\"button\").inner_text(),\"Fitted\")\n",
+            "if __name__==\"__main__\":unittest.main()\n"
+          ]
+        ]
+      ]
+    }
+  ]
+}

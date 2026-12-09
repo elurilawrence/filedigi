@@ -1,0 +1,26 @@
+PROJECT SUPER — PHASE 1 LOCAL VALIDATION
+
+Scope: source archive zip.zip, bk project root.
+Delivery: 15 modified and 10 added project files. No source deletions.
+No change to article extraction decisions, model selection, ranking, schemas,
+or publisher-specific conditions. V16 cache-lock code files unchanged.
+
+Checks:
+- New foundation suite: 14/14 passed.
+- Legacy regression suite: 118 passing entries; 5 module imports fail because
+  RapidFuzz is not installed in this runtime; 2 fixture-dependent tests skipped.
+  Same result in original review and patched pipeline with telemetry off/on.
+- Python syntax compile: passed.
+- Dependency metadata and no-dependency wheel build: passed.
+- Agent/RAG CLI smoke checks: passed.
+- Mock catalog report equality: passed (ignoring run timestamp).
+- Lexical RAG query/filter equivalence: passed.
+- Fake Ollama structured-retry and no-prompt telemetry: passed.
+- Multi-process run correlation and private log tests: passed.
+- Installer: dry-run, apply against clean source, reapply, local conflict refusal
+  and post-install foundation tests passed.
+- V16 exact code hashes unchanged: verified.
+
+Unverified: complete dependency installation, real Heron inference, Telugu OCR,
+live publisher capture, real Ollama, MySQL and current production timing.
+No live server data, credentials, database contents or newspaper inputs modified.

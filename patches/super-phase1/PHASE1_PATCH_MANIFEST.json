@@ -1,0 +1,131 @@
+{
+  "schema": "newspaper-super-phase1-patch-v1",
+  "baseline_archive_sha256": "2454305a535f194a86ed4c928c42cdb492d13e20601c9ef2af1372ff247b1e11",
+  "files": [
+    {
+      "path": ".github/workflows/phase1-ci.yml",
+      "before_sha256": null,
+      "after_sha256": "1ee7318b4cca7123dd5622bc74e2a136da31ff987176d3c569d1e01f62fdc2e1"
+    },
+    {
+      "path": ".gitignore",
+      "before_sha256": null,
+      "after_sha256": "fb2b8a8678f2f7f766e0bc1a3d9ebe6e870cacc60f91c767150a929d58d2c422"
+    },
+    {
+      "path": "README_PHASE1.md",
+      "before_sha256": null,
+      "after_sha256": "db2e2ab30cdf6fbc72c53d0a8733076f5943e195a839b1f082284e42bd61262b"
+    },
+    {
+      "path": "acquisition.py",
+      "before_sha256": "2f9a4ae2cd785e94161977c340a82daeeaf2be884e3c40e5ca772e3b096c8140",
+      "after_sha256": "32c57090a9169d6c694960265ebcb0b821e530362f9ca6b8899c37219c6d9f91"
+    },
+    {
+      "path": "agent.py",
+      "before_sha256": "addc5d7f39c072294179ad46552a2ad74b29412e1d15bee1494e96c2a5a9c495",
+      "after_sha256": "cff9d5895972d201c11e369ec94cacfd970919ea95d5e3da1653fccfc493afa7"
+    },
+    {
+      "path": "article-extractor/extract.py",
+      "before_sha256": "1ebcdcdb2a2abe89aeaccfb6a593b0b8b51c947c06d0017eb4fd3a3d162cc24e",
+      "after_sha256": "9fa6d2d5862656445d2096fda08642d6e445b541532afe18d31124c9fb10d931"
+    },
+    {
+      "path": "article-extractor/mapping.py",
+      "before_sha256": "9d3b2bfc90f0e62bb0af7efe04feaa4905456e0a242d15de4edcd1fef1464a44",
+      "after_sha256": "910d0c2b2ff4b3c5defc97d2e247802ee03baf460d8063bb4d331b1cdda860de"
+    },
+    {
+      "path": "article-extractor/newspaper-extraction/assemble.py",
+      "before_sha256": "22dc85d8d77f6d3e9603bbc626b3b2deeb8edb3f069b75989e47f33471f7c5c9",
+      "after_sha256": "f37528919b9b0febd47c06c92bbe26d9205bad990295feaf6d35af7c748d4320"
+    },
+    {
+      "path": "article-extractor/newspaper-extraction/extract_articles.py",
+      "before_sha256": "d12a0ffc58a17172977e0b7a26b82277eaa253de21b270269fc364fab609d985",
+      "after_sha256": "ee1ccf0e94ac388a1116e11544611740dfe096aa68c2975b6c0d08d150b38ca5"
+    },
+    {
+      "path": "article-extractor/newspaper-extraction/mysql_store.py",
+      "before_sha256": "bab726254c595b33236ffebb34430fff0be3f4a46db6c8b2e6d89027168511a0",
+      "after_sha256": "07bf477ba38da557b7a4cca5bc02f0d4587b708fccd6b6d7720f339a1053b850"
+    },
+    {
+      "path": "article-extractor/newspaper_search/news_rag.py",
+      "before_sha256": "bfbb8bee7bd4b4931c633544b035a1e9df391c00f83ef6547ea56b3e6615294a",
+      "after_sha256": "13ed0ae2b34c2964e5442c6d5d65f1d17e66e1e49f4dee306341779d5c6cb900"
+    },
+    {
+      "path": "article-extractor/newspaper_search/rag_adaptive.py",
+      "before_sha256": "119e9e44e1ab4aacec9fdd425b26802f3c3e4f8866c82883900316f5542fa9ed",
+      "after_sha256": "2fb178dae129e79e3f7f66cc11109dee5bd27e07cec05df1013265fa4340409e"
+    },
+    {
+      "path": "article-extractor/newspaper_search/rag_core.py",
+      "before_sha256": "2a8fa8b43fdea0a52c064b60544a618c6b58f7a2ee0d2969c625073dc9415300",
+      "after_sha256": "5aed4b2ff09abb2b1076d5342bd39714189cd99bef4e6b79e02c8ba447fb77e0"
+    },
+    {
+      "path": "article-extractor/newspaper_search/rag_language.py",
+      "before_sha256": "013a51730c95d9ab9142bfc6ff2bd6df967361c3040c4d3f275b8c61bd532de6",
+      "after_sha256": "7fdbe19474df796d0907558fb9ad01060af6569f758299a4126b4f9cce61f07a"
+    },
+    {
+      "path": "article-extractor/newspaper_search/rag_mysql.py",
+      "before_sha256": "b37a45bdc60b8e961bb12de492e23e5a4b299604b49bb2309945aadbf529b5ec",
+      "after_sha256": "2fab5dcf21ca7c97f945775734c83d6c844cb6d5f44466b44ee8a96c28708706"
+    },
+    {
+      "path": "article-extractor/newspaper_search/rag_structured.py",
+      "before_sha256": "c8458b150ea76435a8ee972763aef3d8a9733e977d5a250fec6803d0b1cf9905",
+      "after_sha256": "a9018cf088332fc59a9145d09c82b60464ff2b4545297b81f9de9e872d6d23af"
+    },
+    {
+      "path": "article-extractor/requirements.txt",
+      "before_sha256": "b967d742abe3436c4c59442d53898ff14d3c6948f9fdd619dc66ac601b69ab1f",
+      "after_sha256": "8bd19eb1858874e1b196f088b7173a5357978641ec56d4049f9057992a644786"
+    },
+    {
+      "path": "newspaper_observability.py",
+      "before_sha256": null,
+      "after_sha256": "25deb3fdf1a0e976eb6612b919a530be98dda65c4b34d25187e26f0a5dc888db"
+    },
+    {
+      "path": "publisher_browser.py",
+      "before_sha256": "d6c19de82f010727c77b546dd34f4927bc768be928d9fef58913adf22309e35e",
+      "after_sha256": "2263c60fb5f5d739060933799f48a9ef1c949bc45ff855e49834b132925a6653"
+    },
+    {
+      "path": "pyproject.toml",
+      "before_sha256": null,
+      "after_sha256": "98673de88f33afd0eeebf99059257741d39a13109ed8193ba2ff26d5a7159d24"
+    },
+    {
+      "path": "tests/test_phase1_integration.py",
+      "before_sha256": null,
+      "after_sha256": "3f89497b1e98809f327559b2b09316152452774a22bcf49fac39694e8212bd97"
+    },
+    {
+      "path": "tests/test_phase1_observability.py",
+      "before_sha256": null,
+      "after_sha256": "1ea32e9c3b9e67b46efe2654caf88d3b5e58e2269b5eb7fbbb1411bad11e397e"
+    },
+    {
+      "path": "tools/capture_baseline.py",
+      "before_sha256": null,
+      "after_sha256": "7cf1d4d997b3c3afb3408de78a889f387f44a72191c3070206c7be581aef29e1"
+    },
+    {
+      "path": "tools/profile_command.py",
+      "before_sha256": null,
+      "after_sha256": "c40c8df67e7820a363a275d44be46dd3738c5b2245bb670e607f8546eea167fc"
+    },
+    {
+      "path": "tools/telemetry_summary.py",
+      "before_sha256": null,
+      "after_sha256": "76321ae58aabcfa9b24cf69caba9a67d567cab5c7aa2be4939676d120b32387c"
+    }
+  ]
+}

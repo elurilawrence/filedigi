@@ -1,0 +1,26 @@
+name: Newspaper agent checks
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-tel tesseract-ocr-eng
+      - run: python -m pip install -e '.[dev]'
+      - name: Compile Python source
+        run: python -m compileall -q agent.py acquisition.py publisher_browser.py newspaper_observability.py article-extractor tests tools
+      - name: Minimal new-code lint
+        run: python -m ruff check newspaper_observability.py tools tests
+      - name: Foundation tests
+        run: python -m unittest discover -s tests -v
+      - name: Existing extraction regression tests (offline)
+        working-directory: article-extractor
+        run: python -m unittest discover -s newspaper-extraction/benchmarks -p 'test_*.py' -v
+      - name: Confirm RAG CLI
+        run: python article-extractor/newspaper_search/news_rag.py --version

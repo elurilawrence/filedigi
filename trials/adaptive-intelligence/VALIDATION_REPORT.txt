@@ -1,0 +1,19 @@
+PROJECT SUPER Adaptive Document Intelligence V1
+17 new unit/integration tests passed.
+44 existing structure regression tests passed.
+Fresh native/raster synthetic PDF triage, mocked fresh mapper hooks,
+feedback import, train/holdout export, verified correction and reassembly tested.
+Actual real replay:
+  Source pages: 3; mapped pages: 2.
+  Raster-required: 3.
+  Baseline accepted candidates: 27.
+  Replayed candidate accepted: 27.
+  Exactly preserved: 27.
+  Distinct eligible OCR lines: 895.
+  Flagged lines: 156; selected: 16; deferred flagged: 141.
+  No independent reader executed locally; all selected lines remain review.
+  Source PDF and mapping hashes verified unchanged.
+No installed Heron ONNX model, Telugu Tesseract pack, PaddleOCR, optional
+vision model or regex package in build environment; these server-dependent
+paths require live tests. No verified overall extraction accuracy claim.
+No production source, PDF, profile, database, index or venv modified.

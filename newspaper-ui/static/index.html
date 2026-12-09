@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Ask questions about your indexed newspaper archive.">
+  <title>SUPER — Newspaper Intelligence</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 32 32"><path d="M4 7h13c6 0 10 4 10 10v8H14C8 25 4 21 4 15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 13h13M9 17h9M9 21h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m24 2 1.4 4.6L30 8l-4.6 1.4L24 14l-1.4-4.6L18 8l4.6-1.4z" fill="currentColor"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H4l1.4-4A7.5 7.5 0 1 1 20 11.5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.2A8.3 8.3 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--panel)"/><circle cx="15" cy="17" r="2.5" fill="var(--panel)"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 3h6m3 4-1 14H7L6 7m4 4v6m4-6v6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Chat history">
+      <div class="brand"><div class="brand-mark"><svg><use href="#i-logo"/></svg></div><div><strong>Agent_AI<span class="brand-dot">.</span></strong><small>Newspaper Intelligence</small></div><button class="icon-btn mobile-close" id="closeNav" title="Close sidebar" aria-label="Close sidebar"><svg><use href="#i-close"/></svg></button></div>
+      <button class="new-chat" id="newChat"><svg><use href="#i-plus"/></svg> New conversation <span>Ctrl K</span></button>
+      <div class="history-label">RECENT CONVERSATIONS <button id="clearHistory" class="icon-btn" title="Clear history" aria-label="Clear history"><svg><use href="#i-trash"/></svg></button></div>
+      <nav class="history" id="history"></nav>
+      <div class="sidebar-footer">
+        <div class="connection"><span id="connectionDot" class="connection-dot"></span><div><strong id="connectionLabel">Connecting…</strong><small id="modelLabel">Local archive</small></div><button class="icon-btn" id="refreshArchive" title="Refresh archive" aria-label="Refresh archive"><svg><use href="#i-refresh"/></svg></button></div>
+        <div class="theme-row"><span>Appearance</span><div class="theme-switch"><button id="lightTheme" title="Light mode" aria-label="Light mode"><svg><use href="#i-sun"/></svg></button><button id="darkTheme" title="Dark mode" aria-label="Dark mode"><svg><use href="#i-moon"/></svg></button></div></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="header-title"><button class="icon-btn nav-toggle" id="toggleNav" aria-label="Toggle sidebar" title="Toggle sidebar"><svg><use href="#i-menu"/></svg></button><div><strong>Ask the Archive</strong><small id="archiveDate">Connecting to newspaper data…</small></div></div>
+        <div class="header-actions"><button class="subtle-btn" id="archiveButton"><svg><use href="#i-book"/></svg><span>Archive</span></button><button class="subtle-btn" id="filterButton"><svg><use href="#i-filter"/></svg><span>Filters</span><b id="filterCount" hidden>0</b></button></div>
+      </header>
+      <div class="content" id="content">
+        <section class="welcome" id="welcome">
+          <div class="eyebrow"><span class="mini-dot"></span>YOUR NEWSPAPER ARCHIVE</div>
+          <div class="hero-mark" aria-hidden="true"><svg><use href="#i-logo"/></svg></div>
+          <h1>News, in perspective.</h1>
+          <p>Search your indexed reporting in English, Telugu or Roman Telugu. Explore the original newspaper evidence.</p>
+          <div class="archive-stats">
+            <div><svg><use href="#i-book"/></svg><div><strong id="articlesCount">—</strong><span>Indexed articles</span></div></div>
+            <div><svg><use href="#i-globe"/></svg><div><strong id="publishersCount">—</strong><span>Publishers</span></div></div>
+            <div><svg><use href="#i-calendar"/></svg><div><strong id="issuesCount">—</strong><span>Indexed editions</span></div></div>
+          </div>
+          <div class="suggestion-label">Start exploring</div>
+          <div class="suggestions">
+            <button data-question="What is happening in Guntur?"><span class="suggestion-icon"><svg><use href="#i-globe"/></svg></span><span><strong>Local news</strong><small>What is happening in Guntur?</small></span><svg class="suggest-arrow"><use href="#i-arrow"/></svg></button>
+            <button data-question="ఈరోజు పత్రికల్లో ముఖ్యమైన వార్తలు ఏమిటి?"><span class="suggestion-icon"><svg><use href="#i-book"/></svg></span><span><strong>తెలుగు వార్తలు</strong><small>ఈరోజు ముఖ్యమైన వార్తలు</small></span><svg class="suggest-arrow"><use href="#i-arrow"/></svg></button>
+            <button data-question="Show news about infrastructure projects"><span class="suggestion-icon"><svg><use href="#i-search"/></svg></span><span><strong>Explore a topic</strong><small>News about infrastructure projects</small></span><svg class="suggest-arrow"><use href="#i-arrow"/></svg></button>
+            <button data-question="How many articles are indexed by publisher?" data-mode="analytics"><span class="suggestion-icon"><svg><use href="#i-filter"/></svg></span><span><strong>Archive insights</strong><small>Article counts by publisher</small></span><svg class="suggest-arrow"><use href="#i-arrow"/></svg></button>
+          </div>
+        </section>
+        <section id="messages" class="messages" aria-label="Conversation" aria-live="polite"></section>
+      </div>
+      <div class="composer-area">
+        <form id="askForm" class="composer">
+          <div id="activeFilters" class="active-filters" hidden></div>
+          <label class="sr-only" for="question">Your question</label>
+          <textarea id="question" rows="2" maxlength="1200" placeholder="Ask anything about the newspapers…" required></textarea>
+          <div class="composer-bottom">
+            <div class="composer-options">
+              <label class="select-wrap"><svg><use href="#i-globe"/></svg><span class="sr-only">Answer language</span><select id="language"><option value="auto">Auto language</option><option value="en">English</option><option value="te">తెలుగు</option><option value="roman-te">Roman Telugu</option></select></label>
+              <label class="select-wrap"><svg><use href="#i-search"/></svg><span class="sr-only">Search mode</span><select id="mode"><option value="auto">Auto search</option><option value="answer">Q&amp;A</option><option value="location">Location</option><option value="edition">Edition</option><option value="mentions">Mentions</option><option value="topic">Topic</option><option value="all">All articles</option><option value="analytics">Analytics</option></select></label>
+            </div>
+            <button type="submit" id="send" class="send" title="Send question" aria-label="Send question"><svg><use href="#i-up"/></svg></button>
+          </div>
+        </form>
+        <div class="composer-note"><span><span class="mini-dot"></span> Local AI · Source-based answers</span><span>OCR may contain errors · Verify important facts</span></div>
+      </div>
+    </main>
+  </div>
+  <dialog id="filterDialog" class="dialog">
+    <div class="dialog-head"><div><h2>Search filters</h2><p>Narrow your question to indexed publications.</p></div><button class="icon-btn" data-close="filterDialog" aria-label="Close filters"><svg><use href="#i-close"/></svg></button></div>
+    <form id="filterForm">
+      <div class="fields">
+        <label>Publisher<select id="publisher"><option value="">All publishers</option></select></label>
+        <label>Edition<select id="edition"><option value="">All editions</option></select></label>
+        <label>Edition type<select id="kind"><option value="">Main and district</option><option value="main">Main</option><option value="district">District</option></select></label>
+        <label>Answer detail<select id="size"><option value="auto">Automatic</option><option value="small">Brief</option><option value="medium">Standard</option><option value="large">Detailed</option><option value="extra-large">Original article text</option></select></label>
+        <label>From date<input type="date" id="from_date"></label><label>To date<input type="date" id="to_date"></label>
+      </div><p class="form-error" id="filterError" role="alert"></p><div class="dialog-actions"><button type="button" class="subtle-btn" id="resetFilters">Reset filters</button><button class="primary-btn" type="submit">Apply filters</button></div>
+    </form>
+  </dialog>
+  <dialog id="archiveDialog" class="dialog archive-dialog">
+    <div class="dialog-head"><div><h2>Indexed archive</h2><p id="archiveDescription"></p></div><button class="icon-btn" data-close="archiveDialog" aria-label="Close archive"><svg><use href="#i-close"/></svg></button></div>
+    <div id="archiveList" class="archive-list"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

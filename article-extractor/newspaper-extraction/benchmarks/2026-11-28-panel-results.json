@@ -1,0 +1,152 @@
+{
+  "scope": "two manually transcribed development panels, one per edition",
+  "editions": {
+    "main": {
+      "baseline": {
+        "reference_articles": 1,
+        "predicted_articles": 3,
+        "matched_articles": 1,
+        "complete_articles": 0,
+        "complete_story_precision": 0.0,
+        "complete_story_recall": 0.0,
+        "matched_body_cer": 1.0,
+        "articles": [
+          {
+            "id": "main-p10-panel",
+            "page": 10,
+            "complete": false,
+            "prediction_id": "a-p010-r104",
+            "title_similarity": 0.8837209302325582,
+            "body_cer": 1.0,
+            "body_length_ratio": 0.0,
+            "ordered_anchors_pass": false,
+            "missing_critical_terms": [
+              "జనవరి 27",
+              "విజయేంద్ర ప్రసాద్"
+            ]
+          },
+          {
+            "page": 10,
+            "prediction_id": "a-p010-r105",
+            "complete": false,
+            "unmatched": true
+          },
+          {
+            "page": 10,
+            "prediction_id": "a-p010-r107",
+            "complete": false,
+            "unmatched": true
+          }
+        ]
+      },
+      "v7": {
+        "reference_articles": 1,
+        "predicted_articles": 1,
+        "matched_articles": 1,
+        "complete_articles": 0,
+        "complete_story_precision": 0.0,
+        "complete_story_recall": 0.0,
+        "matched_body_cer": 0.051696284329563816,
+        "articles": [
+          {
+            "id": "main-p10-panel",
+            "page": 10,
+            "complete": false,
+            "prediction_id": "a-p010-r104",
+            "title_similarity": 1.0,
+            "body_cer": 0.051696284329563816,
+            "body_length_ratio": 0.9775280898876404,
+            "ordered_anchors_pass": false,
+            "missing_critical_terms": [
+              "జనవరి 27"
+            ]
+          }
+        ]
+      },
+      "server_v6_extraction": {
+        "reference_articles": 1,
+        "predicted_articles": 0,
+        "matched_articles": 0,
+        "complete_articles": 0,
+        "complete_story_precision": null,
+        "complete_story_recall": 0.0,
+        "matched_body_cer": null,
+        "articles": [
+          {
+            "id": "main-p10-panel",
+            "page": 10,
+            "complete": false
+          }
+        ]
+      }
+    },
+    "district": {
+      "baseline": {
+        "reference_articles": 1,
+        "predicted_articles": 1,
+        "matched_articles": 1,
+        "complete_articles": 0,
+        "complete_story_precision": 0.0,
+        "complete_story_recall": 0.0,
+        "matched_body_cer": 0.14018691588785046,
+        "articles": [
+          {
+            "id": "district-p21-panel",
+            "page": 21,
+            "complete": false,
+            "prediction_id": "a-p021-r048",
+            "title_similarity": 1.0,
+            "body_cer": 0.14018691588785046,
+            "body_length_ratio": 1.08207343412527,
+            "ordered_anchors_pass": true,
+            "missing_critical_terms": []
+          }
+        ]
+      },
+      "v7": {
+        "reference_articles": 1,
+        "predicted_articles": 1,
+        "matched_articles": 1,
+        "complete_articles": 1,
+        "complete_story_precision": 1.0,
+        "complete_story_recall": 1.0,
+        "matched_body_cer": 0.037383177570093455,
+        "articles": [
+          {
+            "id": "district-p21-panel",
+            "page": 21,
+            "complete": true,
+            "prediction_id": "a-p021-r048",
+            "title_similarity": 1.0,
+            "body_cer": 0.037383177570093455,
+            "body_length_ratio": 0.978401727861771,
+            "ordered_anchors_pass": true,
+            "missing_critical_terms": []
+          }
+        ]
+      },
+      "server_v6_extraction": {
+        "reference_articles": 1,
+        "predicted_articles": 1,
+        "matched_articles": 1,
+        "complete_articles": 0,
+        "complete_story_precision": 0.0,
+        "complete_story_recall": 0.0,
+        "matched_body_cer": 0.14018691588785046,
+        "articles": [
+          {
+            "id": "district-p21-panel",
+            "page": 21,
+            "complete": false,
+            "prediction_id": "a-p021-r048",
+            "title_similarity": 1.0,
+            "body_cer": 0.14018691588785046,
+            "body_length_ratio": 1.08207343412527,
+            "ordered_anchors_pass": true,
+            "missing_critical_terms": []
+          }
+        ]
+      }
+    }
+  }
+}

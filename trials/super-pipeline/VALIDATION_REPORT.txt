@@ -1,0 +1,13 @@
+PROJECT SUPER — Unified Pipeline V1
+10 unified logic and subprocess integration tests passed.
+35 adaptive tests passed (including new geometry and numeric evidence tests).
+22 collection and tile tests passed.
+7 Chromium integration fixtures included but skipped: browser binary missing.
+58 applicable existing regression tests passed previously; rerun below.
+Real saved Visakhapatnam Structure V3 mapping replay: 27 of 27 exact article
+records preserved, 2 mapped raster pages reused, 32 selected audit crops,
+2 numeric-only advisory checks, 9 eligible numeric cases deferred, zero
+automatic replacements, unchanged source hash. No local Paddle inference.
+Actual report dry-run: 346 records; 201 reported downloaded; 1594 pages.
+No live publisher recovery, fresh Heron inference or live Paddle run.
+No production Python file, database, archive, authentication or index changed.

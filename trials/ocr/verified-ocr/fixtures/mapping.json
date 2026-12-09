@@ -1,0 +1,403 @@
+{
+  "settings": {
+    "structure_layout_version": 3,
+    "pdf_sha256": "283d11f8fa47a6e77c1adbae2e1ab82dd63efe201f89d0cfad8a047c1bee784d",
+    "parameters": {
+      "layout_mode": "structure",
+      "dpi": 72,
+      "languages": "eng",
+      "overlays": false
+    },
+    "issue": {
+      "publisher": "example",
+      "edition": "sample",
+      "kind": "main",
+      "issue_date": "2026-12-07"
+    }
+  },
+  "source_pdf": "fixture.pdf",
+  "summary": {
+    "source_pages": 1,
+    "regions_to_review": 0
+  },
+  "pages": [
+    {
+      "number": 1,
+      "size": [
+        1200,
+        1100
+      ],
+      "regions": [
+        {
+          "id": "h1",
+          "page": 1,
+          "kind": "section_header",
+          "bbox": [
+            30,
+            50,
+            550,
+            100
+          ],
+          "bbox_normalized": [
+            0.025,
+            0.045455,
+            0.458333,
+            0.090909
+          ],
+          "article_id": "a-h1",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "School library opens",
+          "ocr_lines": [
+            {
+              "text": "School library opens",
+              "bbox": [
+                37,
+                59,
+                380,
+                92
+              ],
+              "confidence": 95.6
+            }
+          ],
+          "ocr_confidence": 95.6
+        },
+        {
+          "id": "b1",
+          "page": 1,
+          "kind": "text",
+          "bbox": [
+            30,
+            105,
+            550,
+            215
+          ],
+          "bbox_normalized": [
+            0.025,
+            0.095455,
+            0.458333,
+            0.195455
+          ],
+          "article_id": "a-h1",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "The new library opens today.\nStudents attended the event.\nBooks were donated.",
+          "ocr_lines": [
+            {
+              "text": "The new library opens today.",
+              "bbox": [
+                35,
+                113,
+                379,
+                136
+              ],
+              "confidence": 95.9
+            },
+            {
+              "text": "Students attended the event.",
+              "bbox": [
+                37,
+                147,
+                386,
+                165
+              ],
+              "confidence": 96.2
+            },
+            {
+              "text": "Books were donated.",
+              "bbox": [
+                37,
+                181,
+                285,
+                199
+              ],
+              "confidence": 96.6
+            }
+          ],
+          "ocr_confidence": 96.2
+        },
+        {
+          "id": "h2",
+          "page": 1,
+          "kind": "section_header",
+          "bbox": [
+            650,
+            50,
+            1170,
+            100
+          ],
+          "bbox_normalized": [
+            0.541667,
+            0.045455,
+            0.975,
+            0.090909
+          ],
+          "article_id": "a-h2",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "Hospitel opens today",
+          "ocr_lines": [
+            {
+              "text": "Hospitel opens today",
+              "bbox": [
+                658,
+                59,
+                1013,
+                92
+              ],
+              "confidence": 96.2
+            }
+          ],
+          "ocr_confidence": 40
+        },
+        {
+          "id": "b2",
+          "page": 1,
+          "kind": "text",
+          "bbox": [
+            650,
+            105,
+            1170,
+            215
+          ],
+          "bbox_normalized": [
+            0.541667,
+            0.095455,
+            0.975,
+            0.195455
+          ],
+          "article_id": "a-h2",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "The hospital has new rooms.\nPatients receive care today.\nStaff attended the opening.",
+          "ocr_lines": [
+            {
+              "text": "The hospital has new rooms.",
+              "bbox": [
+                655,
+                113,
+                997,
+                136
+              ],
+              "confidence": 96.3
+            },
+            {
+              "text": "Patients receive care today.",
+              "bbox": [
+                657,
+                147,
+                983,
+                170
+              ],
+              "confidence": 96.4
+            },
+            {
+              "text": "Staff attended the opening.",
+              "bbox": [
+                657,
+                181,
+                984,
+                204
+              ],
+              "confidence": 96.4
+            }
+          ],
+          "ocr_confidence": 96.4
+        },
+        {
+          "id": "h3",
+          "page": 1,
+          "kind": "section_header",
+          "bbox": [
+            30,
+            340,
+            700,
+            390
+          ],
+          "bbox_normalized": [
+            0.025,
+            0.309091,
+            0.583333,
+            0.354545
+          ],
+          "article_id": "a-h3",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "City office opening",
+          "ocr_lines": [
+            {
+              "text": "City office opening",
+              "bbox": [
+                37,
+                349,
+                351,
+                382
+              ],
+              "confidence": 96.0
+            }
+          ],
+          "ocr_confidence": 96.0
+        },
+        {
+          "id": "b3",
+          "page": 1,
+          "kind": "text",
+          "bbox": [
+            30,
+            400,
+            700,
+            510
+          ],
+          "bbox_normalized": [
+            0.025,
+            0.363636,
+            0.583333,
+            0.463636
+          ],
+          "article_id": "a-h3",
+          "text_source": "tesseract",
+          "layout_score": 0.95,
+          "text": "The city office opens on Monday.\nResidents may submit requests.\nThe office serves the region.",
+          "ocr_lines": [
+            {
+              "text": "The city office opens on Monday.",
+              "bbox": [
+                35,
+                408,
+                426,
+                431
+              ],
+              "confidence": 96.2
+            },
+            {
+              "text": "Residents may submit requests.",
+              "bbox": [
+                37,
+                442,
+                418,
+                465
+              ],
+              "confidence": 96.3
+            },
+            {
+              "text": "The office serves the region.",
+              "bbox": [
+                35,
+                476,
+                375,
+                499
+              ],
+              "confidence": 96.2
+            }
+          ],
+          "ocr_confidence": 96.2
+        },
+        {
+          "id": "copy",
+          "page": 1,
+          "kind": "text",
+          "bbox": [
+            30,
+            400,
+            700,
+            432
+          ],
+          "bbox_normalized": [
+            0.025,
+            0.363636,
+            0.583333,
+            0.392727
+          ],
+          "article_id": "a-h3",
+          "text_source": "tesseract",
+          "layout_score": 0.55,
+          "text": "The county office opens on Monday.",
+          "ocr_lines": [
+            {
+              "text": "The county office opens on Monday.",
+              "bbox": [
+                35,
+                408,
+                426,
+                431
+              ],
+              "confidence": 96.3
+            }
+          ],
+          "ocr_confidence": 83
+        }
+      ],
+      "articles": [
+        {
+          "id": "a-h1",
+          "page": 1,
+          "headline_region_id": "h1",
+          "headline": "School library opens",
+          "block_ids": [
+            "b1"
+          ],
+          "photo_ids": [],
+          "status": "candidate",
+          "sections": [
+            {
+              "subheading_region_id": null,
+              "subheading": null,
+              "body_region_ids": [
+                "b1"
+              ]
+            }
+          ],
+          "text": "The new library opens today.\nStudents attended the event.\nBooks were donated.",
+          "continuation_pages": []
+        },
+        {
+          "id": "a-h2",
+          "page": 1,
+          "headline_region_id": "h2",
+          "headline": "Hospitel opens today",
+          "block_ids": [
+            "b2"
+          ],
+          "photo_ids": [],
+          "status": "candidate",
+          "sections": [
+            {
+              "subheading_region_id": null,
+              "subheading": null,
+              "body_region_ids": [
+                "b2"
+              ]
+            }
+          ],
+          "text": "The hospital has new rooms.\nPatients receive care today.\nStaff attended the opening.",
+          "continuation_pages": []
+        },
+        {
+          "id": "a-h3",
+          "page": 1,
+          "headline_region_id": "h3",
+          "headline": "City office opening",
+          "block_ids": [
+            "b3",
+            "copy"
+          ],
+          "photo_ids": [],
+          "status": "candidate",
+          "sections": [
+            {
+              "subheading_region_id": null,
+              "subheading": null,
+              "body_region_ids": [
+                "b3",
+                "copy"
+              ]
+            }
+          ],
+          "text": "The city office opens on Monday.\nResidents may submit requests.\nThe office serves the region.\n\nThe county office opens on Monday.",
+          "continuation_pages": []
+        }
+      ],
+      "review_region_ids": []
+    }
+  ]
+}

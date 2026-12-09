@@ -1,0 +1,18 @@
+PROJECT SUPER — 20 Publisher Collection Upgrade
+Validation performed with existing Phase 1 and Structure/OCR Recovery source tree.
+
+- 20 distinct publications configured; prior 15 IDs unchanged.
+- 6 English publishers tagged via acquisition registry.
+- CLI lists 20 and defaults to all; aliases tested.
+- Dry-run: 6 pending files, all expected old/new hashes verified.
+- Apply: 6 files installed with verified backups.
+- Re-run dry-run: 0 changes pending.
+- Full offline suite: 71 tests passed; browser fixture class skipped.
+- Browser fixture reason: environment Chromium launcher exists but executable
+  /usr/lib/chromium/chromium is missing.
+- JavaScript catalogue parser: node --check passed.
+- No live publisher/browser/account integration test performed.
+- Existing collector and extraction files other than the listed 4 replacements
+  are unchanged. No database writes or server-side installation performed.
+- Actual edition availability and publisher-authorized download must be
+  confirmed on the server. This update does not guarantee all 20 download.

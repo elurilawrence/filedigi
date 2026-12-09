@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project SUPER · OCR Source Review</title>
+<style>
+:root{color-scheme:light;--bg:#f1f5f9;--panel:#fff;--ink:#172439;--muted:#65748a;--line:#dce3ec;--soft:#f7f9fc;--brand:#176d6a;--brandbg:#e3f4f0;--warn:#a45c06;--warnbg:#fff1d9;--radius:16px}
+[data-theme=dark]{color-scheme:dark;--bg:#101722;--panel:#172232;--ink:#edf2f7;--muted:#a5b4c7;--line:#344259;--soft:#202d3e;--brand:#58cabc;--brandbg:#183d3b;--warn:#ffcc80;--warnbg:#49341a}
+*{box-sizing:border-box}body{font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0}
+button,input,textarea,select{font:inherit}button,select,input,textarea{border:1px solid var(--line);color:var(--ink);background:var(--panel);border-radius:9px;padding:9px 12px}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--brand)}button:disabled{opacity:.5;cursor:not-allowed}button.primary{background:#176d6a;color:white;border-color:#176d6a}button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+main{max-width:1250px;margin:auto;padding:28px 24px 48px}.head{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.eyebrow{text-transform:uppercase;letter-spacing:1.7px;color:var(--brand);font-size:11px;font-weight:800}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-.8px;line-height:1.25;margin:4px 0 7px}h2{font-size:19px;margin:0 0 6px}p{margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:15px 18px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:26px;line-height:1.25;letter-spacing:-.7px;margin-top:5px}.progress{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin:0 0 20px}.progress div{height:100%;background:var(--brand);width:0;transition:width .2s}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}.queue{padding:16px;position:sticky;top:12px}.queue select,.queue input{width:100%;margin:5px 0 10px}.items{max-height:520px;overflow:auto;display:grid;gap:5px}.item{width:100%;text-align:left;background:var(--soft);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;min-height:46px}.item.active{border-color:var(--brand);background:var(--brandbg)}.item small{color:var(--muted);display:block}.workspace{padding:24px;min-width:0}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.badge{display:inline-flex;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700}.badge.warn{background:var(--warnbg);color:var(--warn);border-color:transparent}.badge.ok{background:var(--brandbg);color:var(--brand);border-color:transparent}
+.crop{padding:16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:auto;min-height:90px}.crop img{display:block;max-width:100%;height:auto;background:white;margin:auto;object-fit:contain}.crop.zoom img{max-width:none;width:auto;min-width:100%}.controls{margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.label{font-size:13px;font-weight:700;margin:24px 0 6px;display:block}.transcribe{width:100%;min-height:110px;resize:vertical;font-family:"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;font-size:20px;line-height:1.65;overflow-wrap:anywhere}.preds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}.pred{border:1px solid var(--line);border-radius:11px;padding:12px;background:var(--soft);min-width:0;display:flex;flex-direction:column;gap:8px}.pred b{font-size:12px;color:var(--muted)}.pred p{font-family:"Noto Sans Telugu","Nirmala UI","Gautami",system-ui,sans-serif;overflow-wrap:anywhere;white-space:pre-wrap;font-size:17px;flex:1;margin:0}.pred button{font-size:12px;padding:8px}.review-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:15px}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;border-top:1px solid var(--line);padding-top:16px;align-items:center}.notice{background:var(--warnbg);border-radius:10px;padding:10px 12px;color:var(--warn);font-size:12px}.error{color:#bb2525;font-weight:600}.success{color:var(--brand);font-weight:600}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:850px){main{padding:16px}.layout{grid-template-columns:1fr}.queue{position:static}.items{max-height:185px;grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{padding:16px}.summary{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.preds{grid-template-columns:1fr}.summary{gap:8px}.stat{padding:12px}.items{grid-template-columns:1fr}.foot{flex-wrap:wrap}.actions button{font-size:12px}.crop{padding:8px}}
+</style>
+</head>
+<body>
+<main>
+<header class="head">
+<div><div class="eyebrow">Project SUPER / OCR V6</div><h1>Source-image verification</h1><p class="muted">Read the printed line first. Confirm the exact text, not the OCR engine.</p></div>
+<div class="actions"><button type="button" id="theme">Dark mode</button><button type="button" id="load">Import progress</button><input type="file" id="importFile" accept=".json,application/json" hidden><button type="button" class="primary" id="export">Export verified references</button></div>
+</header>
+<section class="summary" aria-label="Review counts">
+<div class="stat"><span>Review queue</span><strong id="total">—</strong></div><div class="stat"><span>Numeric disagreements</span><strong id="numbers">—</strong></div><div class="stat"><span>Verified lines</span><strong id="done">0</strong></div><div class="stat"><span>Independent references</span><strong id="blind">0</strong></div>
+</section>
+<div class="progress" role="progressbar" aria-label="Review completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+<div class="layout">
+<aside class="panel queue">
+<h2>Review queue</h2><p class="muted">Numeric cases come first.</p>
+<label for="filter" class="sr">Filter lines</label><select id="filter"><option value="all">All selected lines</option><option value="numeric_disagreement">Numeric disagreements</option><option value="other_disagreement">Other disagreements</option><option value="agreement_sample">Agreement sample</option><option value="pending">Not yet reviewed</option><option value="verified">Verified</option></select>
+<label for="find" class="sr">Find line</label><input id="find" placeholder="Find page, region, edition">
+<div class="items" id="items" aria-label="Line list"></div>
+</aside>
+<section class="panel workspace" id="work">
+<div class="bar"><div><span class="badge" id="kind">Review</span><h2 id="edition" style="margin-top:8px">Loading source…</h2><div id="meta" class="muted"></div></div><div id="state" class="badge">Pending</div></div>
+<div class="crop" id="crop"><img id="image" alt="Original newspaper line crop"></div>
+<div class="controls"><span class="muted">Original PDF source crop · exact bounding box retained</span><button type="button" id="zoom">Toggle zoom</button></div>
+<label class="label" for="reference">Exact printed line (Telugu or English)</label>
+<textarea class="transcribe" id="reference" rows="3" placeholder="Transcribe what you can read from the image. Preserve all digits, punctuation and words." spellcheck="false"></textarea>
+<p class="muted" id="mode">Independent review: OCR alternatives are hidden.</p>
+<div class="notice">If the line is clipped, overlapped or unreadable, do not guess. Mark it unreadable and enter the reason.</div>
+<div class="review-actions">
+<button type="button" class="primary" id="save">Confirm verified line</button><button type="button" id="unreadable">Mark unreadable</button><button type="button" id="reveal">Reveal OCR alternatives</button><button type="button" id="clear">Clear decision</button>
+</div>
+<div id="excludeBox" hidden><label for="reason" class="label">Why is the source unreadable?</label><input id="reason" placeholder="Clipped line, blurred print, overlapping words…" style="width:100%"><button type="button" id="saveExclude" style="margin-top:9px">Save unreadable decision</button></div>
+<div id="alternatives" hidden>
+<p class="label">OCR alternatives — assisted review</p><p class="muted">Do not choose an alternative unless it matches the printed image exactly. A confirmed alternative is still a human-assisted reference.</p>
+<div class="preds" id="preds"></div>
+</div>
+<div class="foot"><div class="actions"><button type="button" id="previous">← Previous</button><button type="button" id="next">Next →</button></div><span id="position" class="muted"></span></div>
+</section>
+</div>
+<p id="message" class="muted" role="status" aria-live="polite" style="margin-top:16px">Export progress regularly. No data is sent to any remote service.</p>
+<p class="muted">A verified reference is not a guarantee of whole-page or article accuracy. This page never writes results to the production database.</p>
+</main>
+<script id="payload" type="application/json">/*REVIEW_DATA*/</script>
+<script>
+"use strict";
+const bundle=JSON.parse(document.getElementById("payload").textContent), data=bundle.data;
+const $=id=>document.getElementById(id);
+const byId=new Map(data.rows.map(r=>[r.review_id,r]));
+const source=new Map(data.sources.map(s=>[s.id,s]));
+const state={labels:Object.create(null),drafts:Object.create(null),active:null,filtered:[],seen:new Set(),theme:"light",dirty:false};
+const decided=id=>["verified","unreadable"].includes(state.labels[id]?.status);
+const labelName=s=>({numeric_disagreement:"Numeric disagreement",other_disagreement:"Other disagreement",agreement_sample:"Agreement sample"}[s]||s);
+const alertMsg=(msg,error=false)=>{$("message").textContent=msg;$("message").className=error?"error":"success"};
+const safeText=s=>typeof s==="string"&&s.trim().length>0&&s.trim().length<=2000&&!/[\x00-\x1f\x7f\u2028\u2029]/u.test(s.trim());
+function markDraft(){
+ if(!state.active)return;
+ const old=state.labels[state.active];
+ const txt=$("reference").value;
+ if(old?.status==="verified"&&txt.trim()===old.text)return;
+ if(old?.status==="unreadable"&&!txt)return;
+ state.drafts[state.active]=txt;
+ if(old?.status==="verified"||old?.status==="unreadable"){delete state.labels[state.active]}
+ state.dirty=true; refreshStats(); refreshItems(); setState();
+}
+function refreshStats(){
+ const list=Object.values(state.labels), v=list.filter(l=>l.status==="verified"), c=list.filter(l=>l.status==="verified"||l.status==="unreadable").length;
+ $("total").textContent=data.rows.length;$("numbers").textContent=data.rows.filter(r=>r.numeric_disagreement).length;
+ $("done").textContent=v.length;$("blind").textContent=v.filter(r=>!r.assisted).length;
+ const progress=Math.round(c/data.rows.length*100);$("fill").style.width=progress+"%";document.querySelector(".progress").setAttribute("aria-valuenow",progress);
+}
+function filtered(){
+ const f=$("filter").value,q=$("find").value.trim().toLowerCase();
+ return data.rows.filter(r=>(f==="all"||f===r.stratum||(f==="pending"&&!decided(r.review_id))||(f==="verified"&&state.labels[r.review_id]?.status==="verified"))&&(!q||[r.page,r.region_id,r.edition,r.publisher,r.review_id].some(x=>String(x).toLowerCase().includes(q))));
+}
+function refreshItems(){
+ state.filtered=filtered();
+ const items=$("items"), fragment=document.createDocumentFragment();
+ for(const r of state.filtered){
+  const b=document.createElement("button");b.type="button";b.className="item"+(r.review_id===state.active?" active":"");
+  b.setAttribute("aria-current",r.review_id===state.active?"true":"false");
+  const left=document.createElement("span");left.textContent="Page "+r.page+" · "+r.region_id+":"+r.line_index;
+  const sub=document.createElement("small");sub.textContent=labelName(r.stratum);left.append(sub);
+  const status=document.createElement("span");status.className="badge"+(decided(r.review_id)?" ok":"");
+  status.textContent=state.labels[r.review_id]?.status==="verified"?"✓":(state.labels[r.review_id]?.status==="unreadable"?"—":"○");
+  b.append(left,status);b.addEventListener("click",()=>show(r.review_id));fragment.append(b);
+ }
+ if(!state.filtered.length){const p=document.createElement("p");p.className="muted";p.textContent="No matching lines.";fragment.append(p)}
+ items.replaceChildren(fragment);updatePosition();
+}
+function setState(){
+ const id=state.active,l=state.labels[id];
+ $("state").textContent=l?.status==="verified"?"Verified":l?.status==="unreadable"?"Unreadable":"Pending";
+ $("state").className="badge"+(l?.status==="verified"?" ok":l?.status==="unreadable"?" warn":"");
+ $("mode").textContent=state.seen.has(id)?"Assisted review: OCR alternatives have been revealed for this line.":"Independent review: OCR alternatives are hidden.";
+}
+function updatePosition(){
+ const n=state.filtered.findIndex(r=>r.review_id===state.active), N=state.filtered.length;
+ $("position").textContent=n>=0?(n+1)+" / "+N+" in current filter":N+" matching lines";
+ $("previous").disabled=n<=0;$("next").disabled=N===0||n===N-1;
+}
+function suggestions(r){
+ const results=[["Stored OCR",r.mapped_text],["PaddleOCR V5",r.paddle_v5.status==="ok"?r.paddle_v5.text:null],["Tesseract Best",r.tesseract_best.status==="ok"?r.tesseract_best.text:null]];
+ $("preds").replaceChildren();
+ for(const [name,value] of results){
+  const card=document.createElement("div");card.className="pred";
+  const title=document.createElement("b");title.textContent=name;
+  const p=document.createElement("p");p.textContent=value===null?"Not available / not called":value;
+  const btn=document.createElement("button");btn.type="button";btn.textContent="Use as draft";btn.disabled=!value;
+  btn.addEventListener("click",()=>{$("reference").value=value;markDraft();$("reference").focus()});
+  card.append(title,p,btn);$("preds").append(card);
+ }
+}
+function show(id){
+ const r=byId.get(id);if(!r)return;
+ state.active=id;
+ const s=source.get(r.issue);
+ $("kind").textContent=labelName(r.stratum);$("kind").className="badge"+(r.numeric_disagreement?" warn":"");
+ $("edition").textContent=(r.publisher||"Publisher")+" · "+(r.edition||"Edition");
+ $("meta").textContent=s.issue_date+" · Page "+r.page+" · "+r.region_id+" · Line "+(r.line_index+1);
+ $("image").src=r.image;$("image").alt="Original line on page "+r.page;
+ $("reference").value=state.drafts[id]??state.labels[id]?.text??"";
+ $("reason").value=state.labels[id]?.reason??"";$("excludeBox").hidden=true;
+ $("alternatives").hidden=!state.seen.has(id);$("reveal").textContent=state.seen.has(id)?"Hide OCR alternatives":"Reveal OCR alternatives";
+ suggestions(r);setState();refreshItems();
+}
+function advance(direction){
+ const activeIndex=state.filtered.findIndex(r=>r.review_id===state.active);
+ if(activeIndex===-1&&direction===1&&state.filtered.length)show(state.filtered[0].review_id);
+ else if(state.filtered[activeIndex+direction])show(state.filtered[activeIndex+direction].review_id);
+}
+$("reference").addEventListener("input",markDraft);
+$("save").addEventListener("click",()=>{
+ const txt=$("reference").value.trim().normalize("NFC");
+ if(!safeText(txt)){alertMsg("Enter one nonempty printed line (no line breaks) before confirming.",true);return}
+ state.labels[state.active]={status:"verified",text:txt,assisted:state.seen.has(state.active),confirmed:true};
+ delete state.drafts[state.active];state.dirty=true;refreshStats();setState();refreshItems();alertMsg("Verified reference saved locally. Export progress when ready.");advance(1);
+});
+$("unreadable").addEventListener("click",()=>{$("excludeBox").hidden=false;$("reason").focus()});
+$("saveExclude").addEventListener("click",()=>{
+ const reason=$("reason").value.trim();
+ if(!reason){alertMsg("Enter a reason for an unreadable source.",true);return}
+ state.labels[state.active]={status:"unreadable",reason,assisted:state.seen.has(state.active)};
+ delete state.drafts[state.active];state.dirty=true;$("reference").value="";$("excludeBox").hidden=true;
+ refreshStats();setState();refreshItems();alertMsg("Unreadable decision saved; no correction will be proposed.");advance(1);
+});
+$("reveal").addEventListener("click",()=>{
+ if(!$("alternatives").hidden){$("alternatives").hidden=true;$("reveal").textContent="Reveal OCR alternatives";return}
+ const id=state.active;state.seen.add(id);
+ // Once a reviewer sees alternatives, that line cannot become a blind reference again.
+ if(state.labels[id])state.labels[id].assisted=true;
+ state.dirty=true;$("alternatives").hidden=false;$("reveal").textContent="Hide OCR alternatives";refreshStats();setState();
+});
+$("clear").addEventListener("click",()=>{
+ delete state.labels[state.active];delete state.drafts[state.active];
+ $("reference").value="";$("excludeBox").hidden=true;state.dirty=true;refreshStats();setState();refreshItems();alertMsg("Decision cleared. Previously revealed alternatives remain assisted.");
+});
+$("previous").addEventListener("click",()=>advance(-1));$("next").addEventListener("click",()=>advance(1));
+$("filter").addEventListener("change",()=>{refreshItems();if(state.filtered.length&&!state.filtered.some(r=>r.review_id===state.active))show(state.filtered[0].review_id)});
+$("find").addEventListener("input",()=>{refreshItems();if(state.filtered.length&&!state.filtered.some(r=>r.review_id===state.active))show(state.filtered[0].review_id)});
+$("zoom").addEventListener("click",()=>$("crop").classList.toggle("zoom"));
+$("theme").addEventListener("click",()=>{
+ state.theme=state.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=state.theme;$("theme").textContent=state.theme==="dark"?"Light mode":"Dark mode";
+});
+$("export").addEventListener("click",()=>{
+ const labels=Object.create(null);
+ for(const r of data.rows){const id=r.review_id;
+  if(state.labels[id])labels[id]={...state.labels[id]};
+  else if(state.seen.has(id)||state.drafts[id])labels[id]={status:"draft",assisted:state.seen.has(id),draft_text:state.drafts[id]||""};
+ }
+ const payload={schema:"super-ocr-human-references-v1",dataset_sha256:bundle.dataset_sha256,labels};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="verified_references.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);state.dirty=false;
+ alertMsg("Reference export requested. Keep the downloaded JSON with this review folder.");
+});
+$("load").addEventListener("click",()=>$("importFile").click());
+$("importFile").addEventListener("change",async()=>{
+ const f=$("importFile").files[0];if(!f)return;
+ try{
+  if(f.size>10_000_000)throw Error("Reference file is too large");
+  const p=JSON.parse(await f.text());
+  if(p.schema!=="super-ocr-human-references-v1"||p.dataset_sha256!==bundle.dataset_sha256||!p.labels||typeof p.labels!=="object"||Array.isArray(p.labels))throw Error("This file belongs to a different review dataset.");
+  const incoming=Object.create(null),drafts=Object.create(null),seen=new Set(state.seen);
+  for(const [id,l] of Object.entries(p.labels)){
+   if(!byId.has(id)||!l||typeof l.assisted!=="boolean"||!["draft","verified","unreadable"].includes(l.status))throw Error("Invalid review record");
+   if(l.assisted)seen.add(id);
+   if(l.status==="verified"){
+    if(l.confirmed!==true||!safeText(l.text))throw Error("Invalid confirmed reference");
+    incoming[id]={status:"verified",confirmed:true,text:l.text,assisted:seen.has(id)};
+   }else if(l.status==="unreadable"){
+    if(typeof l.reason!=="string"||!l.reason.trim())throw Error("Missing unreadable reason");
+    incoming[id]={status:"unreadable",reason:l.reason,assisted:seen.has(id)};
+   }else if(typeof l.draft_text==="string"){drafts[id]=l.draft_text}
+  }
+  if(state.dirty&&!window.confirm("Replace current decisions with the imported progress? Export first if needed."))return;
+  state.labels=incoming;state.drafts=drafts;state.seen=seen;state.dirty=false;refreshStats();show(state.active);alertMsg("Review progress imported.");
+ }catch(error){alertMsg(error.message,true)}finally{$("importFile").value=""}
+});
+window.addEventListener("beforeunload",e=>{if(state.dirty){e.preventDefault();e.returnValue=""}});
+if(window.matchMedia("(prefers-color-scheme: dark)").matches){state.theme="dark";document.documentElement.dataset.theme="dark";$("theme").textContent="Light mode"}
+refreshStats();show(data.rows[0].review_id);
+</script>
+</body></html>

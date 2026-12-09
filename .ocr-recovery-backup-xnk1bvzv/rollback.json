@@ -1,0 +1,22 @@
+[
+  {
+    "path": "article-extractor/newspaper-extraction/assemble.py",
+    "before_sha256": "9b0310fc04ae9fac70ce0f85330ff2bdb4b7c9e25cdf71927dc3dead19adc3e4",
+    "after_sha256": "f9c54ac5cafa0133004d4599089a73ed74c26eafdd06b4804171ca8df6682b79"
+  },
+  {
+    "path": "article-extractor/structure_pixel_ocr.py",
+    "before_sha256": null,
+    "after_sha256": "72309f0642c1d45fb9d9271e2eacbb597df8f930d7552dc175d7ce25e1a1f3bb"
+  },
+  {
+    "path": "article-extractor/newspaper-extraction/recover_structure.py",
+    "before_sha256": null,
+    "after_sha256": "fb15fd460c5d7ab0beb71627f0a7c0b314b2bc3a724a8f15e5e020bdc7a3e84c"
+  },
+  {
+    "path": "tests/test_structure_pixel_recovery.py",
+    "before_sha256": null,
+    "after_sha256": "6850150922cf9cfb8010b9ce3e6fbe59b9ade4dbb8e006e5081adf3dd61a2df5"
+  }
+]

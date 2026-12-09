@@ -1,0 +1,21 @@
+PROJECT SUPER OCR V6 — Validation
+
+18 new unit/integration tests passed locally:
+- Audit, review dataset, source image identity and hash validation.
+- All numeric/other disagreements prioritized; deterministic agreement sample.
+- Multi-publisher pooling without publisher-specific decisions.
+- Source transcription confirmation, unreadable/draft handling and rejection.
+- Separate blind/assisted metrics and conditional Best paired comparison.
+- Wrong agreement and numeric insertion/mismatch detection.
+- Replay integration with actual existing assembly and synthetic one-page PDF.
+  One injected bad reading was corrected using a scripted reference.
+  Original PDF, mapping, extraction unchanged. Actual corrected output assembly
+  matched saved extraction. Tampered source refused.
+- Browser JavaScript parsed successfully via node --check.
+- Dry-run preparation from the existing local shadow audit fixture passed.
+
+Limitations: actual user's 680-line audit not accessible to this build; no
+human references or real measured OCR accuracy have been provided. Chromium
+binary is absent in the build environment, so the HTML was not exercised
+in a real browser here. No live Paddle model inference or production database
+updates. Synthetic tests establish workflow correctness, not OCR quality.

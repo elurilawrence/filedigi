@@ -1,0 +1,32 @@
+PROJECT SUPER — Collection Recovery V2
+Scope: repair the existing isolated unified recovery layer, never overwrite the
+installed collector or extraction / MySQL / RAG / credential data.
+
+Confirmed failure from supplied terminal output:
+ModuleNotFoundError: No module named 'publisher_registry'
+after the original collector saved report-160452-070127.json.
+The restored collector exposes SITES, ENGLISH and browser_entry directly.
+Legacy browser also lacks observed_dates and diagnostic page_position signature;
+its pick_date API takes three arguments, and collection_diagnostics may be absent.
+
+Local validation uses the exact previously supplied restored collector files
+(agent.py, publisher_browser.py, publisher_auth.py, sakshi.py, acquisition.py,
+page_capture.py), plus unchanged supporting modules. No publisher_registry.py
+or collection_diagnostics.py was included in the legacy fixture.
+- 19 unified/compatibility tests passed, including actual subprocess handoff,
+  original manifest/hash checks, previous-run reuse, legacy/new date APIs,
+  iframe menu discovery, count conflicts, catalog-only retry selection.
+- 22 collection/tile/workflow tests passed. Chromium integration class skipped
+  because local Chromium launch failed (TargetClosedError).
+- Both legacy and registry-based newer collector dry-runs on the previous
+  actual report-113756-614916.json: 346 records, 201 reported verified-status
+  records excluded from retry, 145 selected failed records.
+- Catalog-only retry plan: Namasthe Telangana, Deccan Chronicle, The Hindu.
+- Legacy recovery execution on one unnamed catalog failure: generated
+  recovery_report.json (catalog_unresolved), no missing module crash.
+- No live publisher access, credential renewal, real page download or GPU
+  test in this environment. No current-run full JSON available; the latest
+  terminal excerpt is partial. The above counts are from the earlier supplied
+  report, not a claim of the current run's completeness.
+- Extraction component files copied unchanged from unified V1; not retested
+  as part of collection-only targeted repair.

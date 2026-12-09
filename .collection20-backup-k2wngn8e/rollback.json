@@ -1,0 +1,32 @@
+[
+  {
+    "path": "acquisition.py",
+    "before_sha256": "32c57090a9169d6c694960265ebcb0b821e530362f9ca6b8899c37219c6d9f91",
+    "after_sha256": "cd358853192d7115f2757207c7ac3f3c1435012432013a05349bf3827dd6a2c8"
+  },
+  {
+    "path": "agent.py",
+    "before_sha256": "cff9d5895972d201c11e369ec94cacfd970919ea95d5e3da1653fccfc493afa7",
+    "after_sha256": "87af718524d4aaf5c58539bbec2770fd002123b1cf73aa22183509107c75a027"
+  },
+  {
+    "path": "publisher_auth.py",
+    "before_sha256": "6f36e5af5557b93f08d1ed71db674ec91e4ba1ca915a075b261c273446a0ac0e",
+    "after_sha256": "7c53cebee664561ac874da83dbda04100fd3c4e146d1d51e18821f3157e21389"
+  },
+  {
+    "path": "publisher_browser.py",
+    "before_sha256": "2263c60fb5f5d739060933799f48a9ef1c949bc45ff855e49834b132925a6653",
+    "after_sha256": "92431df7c8459d89cd8c771415d40253c26c440a1b53ccd89554b80d47e005fa"
+  },
+  {
+    "path": "publisher_registry.py",
+    "before_sha256": null,
+    "after_sha256": "a4d4439fed60a119ccf1aa8738d23b6354ca8ef870226216c5568c76bf9db395"
+  },
+  {
+    "path": "tests/test_collection20.py",
+    "before_sha256": null,
+    "after_sha256": "5bcb926a9f177a5d8692cb7513601b673fc868e3840720446ea2b7bb64afcf76"
+  }
+]

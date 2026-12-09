@@ -1,0 +1,30 @@
+{
+  "from_version": "rag-v1.2",
+  "to_version": "rag-v1.3",
+  "files": {
+    "README.md": {
+      "base_sha256": "b2d6ae0c611d62427051fd94351bea60b271a9e231f997f29b0ff32546e8c7e4",
+      "patch_sha256": "c526103dfd645d41808c22f0622cbec71faafed68abeee1453cd44d5b6cc083e"
+    },
+    "news_rag.py": {
+      "base_sha256": "82924a6faed5a5a74cade56edd5f36646fb14325af91f377148bec297a3d2a91",
+      "patch_sha256": "6bf9ee81738aba505d4524d1eb1c980358ca81684d2fa34d4fa8407883cf35ea"
+    },
+    "rag_core.py": {
+      "base_sha256": "c21688fb700a883e3a9bafae9a762a0d9133a23e39ff69bec8eaa12e5424ad40",
+      "patch_sha256": "5d00a3d16efb14f2628eca3f79b8945ef264d7097ecf384773d53405b5669b4c"
+    },
+    "rag_transliteration.py": {
+      "base_sha256": null,
+      "patch_sha256": "b09f19a1a6398813fa0203d5a630c67171731bce88099dc2f2d29dbf7ca00213"
+    },
+    "test_multilingual_rag.py": {
+      "base_sha256": "03e3362a6b56bd95971f3448387d75c64e785c588e5d714f8dae7ce111ae9e7b",
+      "patch_sha256": "b44dfb807ea42b578bdc16fe56f2cce75278914b384d041b54f2039695108f62"
+    },
+    "test_roman_rendering.py": {
+      "base_sha256": null,
+      "patch_sha256": "ee45be376f64acb258720d8df2cff4b11412c2c3b90d9a95ed1671c9d2023e0a"
+    }
+  }
+}
