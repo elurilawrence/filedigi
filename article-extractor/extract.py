@@ -172,6 +172,14 @@ def main():
     parser.add_argument("--max-pages", type=int)
     parser.add_argument("--retry-page", dest="retry_pages", type=int, action="append", default=[],
                         help="Run a second, tiled layout pass on this PDF page (repeatable)")
+    parser.add_argument("--layout-tiling", choices=("legacy", "adaptive", "off"), default="legacy",
+                        help="Opt-in adaptive multiscale tiling; legacy retains existing behavior")
+    parser.add_argument("--tile-size", type=int, default=1280,
+                        help="Original-pixel crop size for adaptive layout detection")
+    parser.add_argument("--tile-overlap", type=float, default=0.20,
+                        help="Fractional overlap of adaptive tiles, 0.0 to 0.4")
+    parser.add_argument("--max-tiles", type=int, default=36,
+                        help="Maximum tile inferences per page in adaptive mode")
     parser.add_argument("--dpi", type=int, default=220)
     parser.add_argument("--threshold", type=float, default=0.35)
     parser.add_argument("--languages", default="tel+eng")
@@ -184,6 +192,9 @@ def main():
         parser.error("Page options must be positive.")
     if not (120 <= args.dpi <= 350 and 0.1 <= args.threshold <= 0.95):
         parser.error("DPI must be 120–350 and threshold must be 0.1–0.95.")
+    if not (640 <= args.tile_size <= 3200 and 0 <= args.tile_overlap <= 0.40
+            and 1 <= args.max_tiles <= 128):
+        parser.error("Adaptive tiling requires --tile-size 640..3200, --tile-overlap 0..0.4, --max-tiles 1..128.")
     if not args.model.is_file() or file_hash(args.model) != MODEL_SHA256:
         parser.error(f"Download the official Heron ONNX file to {args.model}. See README.md.")
     if not shutil.which("tesseract"):
@@ -205,6 +216,10 @@ def main():
     params = {key: getattr(args, key) for key in ("start_page", "max_pages", "dpi", "threshold", "languages", "overlays")}
     if args.layout_mode == "structure":
         params["layout_mode"] = "structure"
+    if args.layout_tiling != "legacy":
+        params.update(layout_tiling=args.layout_tiling)
+    if args.layout_tiling == "adaptive":
+        params.update(tile_size=args.tile_size, tile_overlap=args.tile_overlap, max_tiles=args.max_tiles)
     params["model_sha256"] = MODEL_SHA256
     params["retry_pages"] = sorted(set(args.retry_pages))
     return map_issues(jobs, args.output.resolve(), params,
